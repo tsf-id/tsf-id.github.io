@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>The Sungkars</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="The Sungkars">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#153632">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<style>
+  html,body{margin:0;height:100%;background:#153632;overflow:hidden}
+  body{padding-top:env(safe-area-inset-top);box-sizing:border-box;display:flex;flex-direction:column}
+  iframe{flex:1;width:100%;border:0;display:block;background:#153632}
+  #load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+    background:#153632;color:#a8bfba;font:15px -apple-system,system-ui,sans-serif;transition:opacity .3s}
+  #load img{width:120px;height:120px;border-radius:26px}
+  #load.off{opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<iframe id="app" title="The Sungkars" allow="clipboard-write"
+  src="https://script.google.com/macros/s/AKfycbwpnYDsDyrCT-MhlPyBwI58klzF_5hxRIg8bC_bCWcC7YudIes6vVhmzMyjwzsVSECQ/exec"></iframe>
+<div id="load"><img src="apple-touch-icon.png" alt=""><div>Memuat…</div></div>
+<script>
+  var f=document.getElementById('app'),l=document.getElementById('load');
+  f.addEventListener('load',function(){setTimeout(function(){l.className='off'},600)});
+  setTimeout(function(){l.className='off'},8000);
+</script>
+</body>
+</html>
