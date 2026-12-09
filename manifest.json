@@ -1,9 +1,9 @@
 {
-  "name": "The Sungkars",
-  "short_name": "The Sungkars",
+  "name": "Studio Kita",
+  "short_name": "Studio Kita",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#153632",
+  "background_color": "#d29a66",
   "theme_color": "#153632",
   "icons": [
     {
