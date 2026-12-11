@@ -7,25 +7,36 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Studio Kita">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#153632">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta id="tc" name="theme-color" content="#f4eee4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
 <style>
-  html,body{margin:0;height:100%;background:#d29a66;overflow:hidden}
+  :root{--bg:#f4eee4}
+  html.dark{--bg:#0e0d0b}
+  html,body{margin:0;height:100%;background:var(--bg);overflow:hidden;transition:background .2s}
   body{padding-top:env(safe-area-inset-top);box-sizing:border-box;display:flex;flex-direction:column}
-  body.ok{background:#153632}
-  iframe{flex:1;width:100%;border:0;display:block;background:#d29a66}
-  /* Layar pembuka: sama persis dengan awal animasi di app, supaya menyambung mulus */
-  #load{position:fixed;left:0;right:0;bottom:0;top:env(safe-area-inset-top);display:grid;place-items:center;background:#d29a66}
-  #load i{width:200px;height:72px;background:#0f1f1d;
+  iframe{flex:1;width:100%;border:0;display:block;background:var(--bg)}
+  /* Layar pembuka: sama dengan awal animasi di app (krem / gelap + logo emas) */
+  #load{position:fixed;left:0;right:0;bottom:0;top:env(safe-area-inset-top);display:grid;place-items:center;background:var(--bg)}
+  #load i{width:200px;height:72px;background:linear-gradient(180deg,#e9c98f,#c9984f 55%,#a8742f);
     -webkit-mask:url(the-sungkars-logo.png) center/contain no-repeat;
     mask:url(the-sungkars-logo.png) center/contain no-repeat;
     animation:in .26s ease-out .04s both}
   @keyframes in{from{opacity:0;transform:scale(.94)}}
   #load.off{display:none}
 </style>
+<script>
+  // Ikuti mode warna app (siang/malam) supaya status bar iPhone serasi.
+  (function(){
+    var r=document.documentElement,tc=null;
+    function set(d){r.classList.toggle('dark',d);tc=tc||document.getElementById('tc');if(tc)tc.setAttribute('content',d?'#0e0d0b':'#f4eee4')}
+    var t='';try{t=localStorage.getItem('tsTheme')||''}catch(e){}
+    set(t?t==='dark':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches));
+    window.tsSet=function(x){set(x==='dark');try{localStorage.setItem('tsTheme',x)}catch(e){}};
+  })();
+</script>
 </head>
 <body>
 <iframe id="app" title="Studio Kita" allow="clipboard-write"
@@ -33,8 +44,11 @@
 <div id="load"><i></i></div>
 <script>
   var l=document.getElementById('load');
-  function off(){l.className='off';document.body.className='ok'}
-  addEventListener('message',function(e){if(e.data==='tsReady')off()});
+  function off(){l.className='off'}
+  addEventListener('message',function(e){
+    if(e.data==='tsReady')off();
+    else if(e.data&&e.data.tsTheme)tsSet(e.data.tsTheme);
+  });
   setTimeout(off,15000);
 </script>
 </body>
