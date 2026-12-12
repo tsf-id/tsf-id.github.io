@@ -1,0 +1,28 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.thesungkars.konten",
+      "sha256_cert_fingerprints": [
+        "1A:FF:F1:3F:72:CD:FD:1D:BD:32:6C:1B:E6:79:53:F1:D9:FA:23:75:A6:7E:96:F5:62:2C:0B:59:AF:7D:30:E1"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.thesungkars.konten.uji",
+      "sha256_cert_fingerprints": [
+        "1A:FF:F1:3F:72:CD:FD:1D:BD:32:6C:1B:E6:79:53:F1:D9:FA:23:75:A6:7E:96:F5:62:2C:0B:59:AF:7D:30:E1"
+      ]
+    }
+  }
+]
