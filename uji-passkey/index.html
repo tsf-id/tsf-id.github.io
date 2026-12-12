@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>SK Uji Passkey</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SK Uji Passkey">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<meta id="tc" name="theme-color" content="#f4eee4">
+<link rel="apple-touch-icon" href="../ios/icon-180.png">
+<link rel="icon" type="image/png" href="../ios/icon-192.png">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<link rel="preload" as="image" href="../the-sungkars-logo.png">
+<style>
+  :root{--bg:#f4eee4;--card:#fffaf2;--ink:#2b2115;--mute:#7d6b55;--line:rgba(120,90,40,.16)}
+  html.dark{--bg:#0e0d0b;--card:#1b1712;--ink:#f4ead8;--mute:#a8987f;--line:rgba(233,201,143,.16)}
+  html,body{margin:0;height:100%;background:var(--bg);overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+  body{padding-top:env(safe-area-inset-top);box-sizing:border-box;display:flex;flex-direction:column;font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;color:var(--ink)}
+  iframe{flex:1;width:100%;border:0;display:block;background:var(--bg)}
+  /* Layar pembuka: sama dengan splash iPhone dan animasi awal di app */
+  #load{position:fixed;left:0;right:0;bottom:0;top:env(safe-area-inset-top);display:grid;place-items:center;background:var(--bg);transition:opacity .25s ease}
+  #load i{width:200px;height:72px;background:linear-gradient(180deg,#e9c98f,#c9984f 55%,#a8742f);
+    -webkit-mask:url(../the-sungkars-logo.png) center/contain no-repeat;
+    mask:url(../the-sungkars-logo.png) center/contain no-repeat}
+  #load.off{opacity:0;pointer-events:none}
+  #load.gone{display:none}
+  #sab{position:fixed;left:0;bottom:0;width:1px;height:env(safe-area-inset-bottom);visibility:hidden;pointer-events:none}
+  /* Lembar bawah ala iOS */
+  #sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.32);opacity:0;transition:opacity .22s ease}
+  #sheet.on{opacity:1}
+  #sheet[hidden]{display:none}
+  #sheet .card{width:min(440px,100%);box-sizing:border-box;margin:0 10px calc(10px + env(safe-area-inset-bottom));padding:22px 20px 16px;border-radius:26px;background:var(--card);border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.25);text-align:center;transform:translateY(30px);transition:transform .3s cubic-bezier(.2,.9,.25,1)}
+  #sheet.on .card{transform:none}
+  #sheet .ic{width:58px;height:58px;margin:0 auto 12px;border-radius:14px;background:#14110c url(../ios/icon-180.png) center/cover;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+  #sheet b{display:block;font-size:19px;font-weight:700;letter-spacing:-.01em;margin-bottom:6px}
+  #sheet p{margin:0 0 16px;color:var(--mute);font-size:15px}
+  #sheet p span{display:inline-block;width:18px;height:18px;vertical-align:-3px;background:currentColor;-webkit-mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>') center/contain no-repeat}
+  #sheet .row{display:flex;gap:10px}
+  #sheet button{flex:1;height:50px;border-radius:15px;border:0;font:600 17px -apple-system,system-ui,sans-serif;background:var(--line);color:var(--ink);touch-action:manipulation}
+  #sheet button.ok{background:linear-gradient(180deg,#e9c98f,#c9984f 60%,#b07d36);color:#2b2115}
+  #sheet button:active{transform:scale(.97)}
+</style>
+<script>
+  // Ikuti mode warna app (siang/malam) supaya status bar iPhone serasi.
+  (function(){
+    var r=document.documentElement,tc=null;
+    function set(d){r.classList.toggle('dark',d);tc=tc||document.getElementById('tc');if(tc)tc.setAttribute('content',d?'#0e0d0b':'#f4eee4')}
+    var t='';try{t=localStorage.getItem('tsTheme')||''}catch(e){}
+    set(t?t==='dark':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches));
+    window.tsSet=function(x){set(x==='dark');try{localStorage.setItem('tsTheme',x)}catch(e){}};
+  })();
+</script>
+</head>
+<body>
+<iframe id="app" title="Studio Kita (uji passkey, staging)" allow="clipboard-write" src="https://script.google.com/macros/s/AKfycbxrK9DysgyZ9nWIkWSbYuUjEzzkRDB3XVZa08DtPgvxfoVQ7E0SUTIv6SpuvpnYgqgeFQ/exec"></iframe>
+<div id="load"><i></i></div>
+<div id="sab"></div>
+<div id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="shT"><div class="card"><div class="ic"></div><b id="shT"></b><p id="shP"></p><div class="row"><button type="button" id="shNo">Batal</button><button type="button" id="shOk" class="ok">Lanjut</button></div></div></div>
+<script>
+(function(){
+  var W=null,WO='*',$=function(i){return document.getElementById(i)},load=$('load');
+  function off(){if(load.className)return;load.className='off';setTimeout(function(){load.className='off gone'},300)}
+  function send(m){if(W)try{W.postMessage(m,WO)}catch(e){}}
+  function inset(){send({tsInset:{b:Math.round(parseFloat(getComputedStyle($('sab')).height)||0)}})}
+  var PK=!!(window.PublicKeyCredential&&navigator.credentials);
+  addEventListener('message',function(e){
+    if(!/^https:\/\/[a-z0-9-]*script\.googleusercontent\.com$/.test(e.origin))return;
+    var d=e.data;if(!W||e.source!==W){W=e.source;WO=e.origin;inset()}
+    if(d==='tsReady')off();
+    else if(d&&d.tsPkHello)send({tsPkCap:{ok:PK}});
+    else if(d&&d.tsPk&&e.source===W)pkReq(d.tsPk);
+  });
+  addEventListener('resize',inset);setTimeout(off,15000);
+  // ---- Passkey (WebAuthn) di origin teratas tsf-id.github.io ----
+  function dec(s){s=String(s).replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+  function enc(buf){var a=new Uint8Array(buf),s='';for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+  var sheet=$('sheet'),busy=false,pend=null;
+  function done(id,ok,x){busy=false;send({tsPkRes:ok?{id:id,ok:true,cred:x}:{id:id,ok:false,error:x}})}
+  function pkReq(r){
+    if(!r||typeof r.id!=='string'||!r.options||(r.op!=='create'&&r.op!=='get'))return;
+    if(!PK)return done(r.id,false,'NotSupportedError');
+    if(busy)return done(r.id,false,'Busy');
+    busy=true;pend=r;
+    $('shT').textContent=String(r.title||'Passkey').slice(0,80);
+    $('shP').textContent=String(r.text||'').slice(0,200)+(r.op==='create'?'':' \u2014 tekan Lanjut lalu verifikasi dengan sidik jari, wajah, atau PIN perangkat.');
+    sheet.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){sheet.className='on'})});
+  }
+  function hide(){sheet.className='';setTimeout(function(){sheet.hidden=true},250)}
+  $('shNo').onclick=function(){hide();if(pend){var r=pend;pend=null;done(r.id,false,'NotAllowedError')}};
+  $('shOk').onclick=function(){hide();var r=pend;pend=null;if(!r)return;var o=r.options,p;
+    try{
+      if(r.op==='create'){
+        p=navigator.credentials.create({publicKey:{challenge:dec(o.challenge),rp:{id:o.rp.id,name:o.rp.name},user:{id:dec(o.user.id),name:o.user.name,displayName:o.user.displayName},pubKeyCredParams:o.pubKeyCredParams,timeout:o.timeout,attestation:'none',authenticatorSelection:o.authenticatorSelection,excludeCredentials:(o.excludeCredentials||[]).map(function(c){return{type:'public-key',id:dec(c.id)}})}})
+        .then(function(c){done(r.id,true,{id:c.id,rawId:enc(c.rawId),clientDataJSON:enc(c.response.clientDataJSON),attestationObject:enc(c.response.attestationObject),type:c.type})});
+      }else{
+        p=navigator.credentials.get({publicKey:{challenge:dec(o.challenge),rpId:o.rpId,timeout:o.timeout,userVerification:'required',allowCredentials:(o.allowCredentials||[]).map(function(c){return{type:'public-key',id:dec(c.id)}})}})
+        .then(function(c){done(r.id,true,{id:c.id,rawId:enc(c.rawId),clientDataJSON:enc(c.response.clientDataJSON),authenticatorData:enc(c.response.authenticatorData),signature:enc(c.response.signature),userHandle:c.response.userHandle?enc(c.response.userHandle):null,type:c.type})});
+      }
+      p.catch(function(e){done(r.id,false,(e&&e.name)||'Error')});
+    }catch(e){done(r.id,false,(e&&e.name)||'Error')}
+  };
+})();
+</script>
+</body>
+</html>
