@@ -1,0 +1,2 @@
+# Supaya file .well-known/assetlinks.json ikut terbit (dibutuhkan passkey di APK Android)
+include: [".well-known"]
