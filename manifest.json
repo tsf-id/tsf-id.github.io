@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Studio Kita",
-  "short_name": "Studio Kita",
+  "name": "TSF",
+  "short_name": "TSF",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
