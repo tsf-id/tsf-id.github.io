@@ -89,6 +89,7 @@
 <div id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="shT"><div class="card"><div class="ic"></div><b id="shT"></b><p id="shP"></p><div class="row"><button type="button" id="shNo">Nanti</button><button type="button" id="shOk" class="ok">Aktifkan</button></div></div></div>
 <script>
 (function(){
+  var PK=!!(window.PublicKeyCredential&&navigator.credentials)&&top===self;
   var EXEC='https://script.google.com/macros/s/AKfycbwpnYDsDyrCT-MhlPyBwI58klzF_5hxRIg8bC_bCWcC7YudIes6vVhmzMyjwzsVSECQ/exec',W=null,WO='*',GO=null,USER,ls=localStorage;
   var $=function(i){return document.getElementById(i)},load=$('load');
   function off(){if(load.className)return;load.className='off';setTimeout(function(){load.className='off gone'},300)}
@@ -97,11 +98,21 @@
   function go(g){if(W){send({tsGo:g});GO=null}else GO=g}
   try{var q=new URLSearchParams(location.search).get('go');if(q){GO=JSON.parse(q);history.replaceState(null,'',location.pathname)}}catch(e){}
 
+  // ---- Kunci "login sekali": disimpan di sini karena iOS menghapus penyimpanan milik iframe ----
+  // Hanya dilayani kalau halaman ini dibuka langsung, bukan dibingkai atau dibuka dari situs lain.
+  var SAFE=top===self&&!window.opener,KEEP={r:/^[0-9a-f]{64}$/,k:/^[0-9a-f]{32}\.[0-9a-f]{32}$/};
+  function keepGet(){var o={};for(var n in KEEP)try{var v=ls.getItem('tsKeep_'+n)||'';if(KEEP[n].test(v))o[n]=v}catch(e){}return o}
+  function keepSet(o){for(var n in KEEP)if(o&&typeof o[n]==='string')try{if(o[n]==='')ls.removeItem('tsKeep_'+n);else if(KEEP[n].test(o[n]))ls.setItem('tsKeep_'+n,o[n])}catch(e){}}
+
   // ---- Pesan dari app (iframe Apps Script) ----
   addEventListener('message',function(e){
     if(!/\.googleusercontent\.com$/.test(e.origin))return;
     var d=e.data;if(!W||e.source!==W){W=e.source;WO=e.origin;inset();if(GO)go(GO)}
     if(d==='tsReady')off();
+    else if(d&&d.tsPkHello)send({tsPkCap:{ok:PK}});
+    else if(d&&d.tsPk)pkReq(d.tsPk);
+    else if(d&&d.tsKeepGet){if(SAFE)send({tsKeep:keepGet()})}
+    else if(d&&d.tsKeepSet){if(SAFE)keepSet(d.tsKeepSet)}
     else if(d&&d.tsTheme)tsSet(d.tsTheme);
     else if(d&&typeof d==='object'&&'tsUser' in d){USER=d.tsUser;USER?pushInit():pushDrop()}
   });
@@ -125,17 +136,51 @@
   function api(b){return fetch(EXEC,{method:'POST',body:JSON.stringify(b)}).then(function(r){return r.json()})}
   function b64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
 
-  var sheet=$('sheet'),sheetOk=null;
+  var sheet=$('sheet'),sheetOk=null,sheetNo=null;
+  function openSheet(){clearTimeout(hideT);sheet.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){sheet.className='on'})})}
   function showSheet(k){
     if(!sheet.hidden)return;
+    $('shNo').textContent='Nanti';sheetNo=function(){snooze('ntf',3)};
     if(k==='install'){$('shT').textContent='Pasang Studio Kita di iPhone';$('shP').innerHTML='Ketuk <span></span> <b style="display:inline;font-size:inherit">Bagikan</b> di Safari, lalu pilih <b style="display:inline;font-size:inherit">Tambah ke Layar Utama</b>. Buka dari ikon itu supaya terasa seperti app dan notifikasi bisa menyala.';$('shOk').textContent='Mengerti';$('shNo').hidden=true;sheetOk=function(){snooze('install',7)}}
     else{$('shT').textContent='Nyalakan notifikasi';$('shP').textContent='Dapat kabar jadwal syuting, video siap review, revisi, dan approval langsung di layar kunci.';$('shOk').textContent='Aktifkan';$('shNo').hidden=false;
       sheetOk=function(){Notification.requestPermission().then(function(p){if(p==='granted')subscribe(true);else snooze('ntf',30)})}}
-    sheet.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){sheet.className='on'})});
+    openSheet();
   }
-  function hideSheet(){sheet.className='';setTimeout(function(){sheet.hidden=true},250)}
+  var hideT=0;
+  function hideSheet(){sheet.className='';clearTimeout(hideT);hideT=setTimeout(function(){sheet.hidden=true},250)}
   $('shOk').onclick=function(){var f=sheetOk;hideSheet();f&&f()};
-  $('shNo').onclick=function(){hideSheet();snooze('ntf',3)};
+  $('shNo').onclick=function(){var f=sheetNo;hideSheet();f&&f()};
+
+  // ---- Passkey: Face ID / sidik jari (WebAuthn harus dijalankan di halaman teratas) ----
+  function enc(buf){var a=new Uint8Array(buf),s='';for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+  var pkBusy='';
+  function pkEnd(id,ok,x){if(pkBusy===id)pkBusy='';send({tsPkRes:ok?{id:id,ok:true,cred:x}:{id:id,ok:false,error:x}})}
+  function pkReq(r){
+    if(!r||typeof r.id!=='string'||!r.options||(r.op!=='create'&&r.op!=='get'))return;
+    if(!PK)return pkEnd(r.id,false,'NotSupportedError');
+    if(pkBusy)return pkEnd(r.id,false,'Busy');
+    pkBusy=r.id;
+    $('shT').textContent=String(r.title||'Sidik jari / wajah').slice(0,80);
+    $('shP').textContent=String(r.text||'').slice(0,200);
+    $('shOk').textContent='Lanjut';$('shNo').textContent='Batal';$('shNo').hidden=false;
+    sheetNo=function(){pkEnd(r.id,false,'NotAllowedError')};
+    sheetOk=function(){pkRun(r)};
+    openSheet();
+  }
+  function pkRun(r){
+    var o=r.options,cr=function(l){return(l||[]).map(function(c){return{type:'public-key',id:b64u(c.id)}})};
+    try{
+      (r.op==='create'
+        ?navigator.credentials.create({publicKey:{challenge:b64u(o.challenge),rp:{id:o.rp.id,name:o.rp.name},user:{id:b64u(o.user.id),name:o.user.name,displayName:o.user.displayName},pubKeyCredParams:o.pubKeyCredParams,timeout:o.timeout,attestation:'none',authenticatorSelection:o.authenticatorSelection,excludeCredentials:cr(o.excludeCredentials)}})
+        :navigator.credentials.get({publicKey:{challenge:b64u(o.challenge),rpId:o.rpId,timeout:o.timeout,userVerification:'required',allowCredentials:cr(o.allowCredentials)}})
+      ).then(function(c){
+        var x=c.response,d={id:c.id,rawId:enc(c.rawId),clientDataJSON:enc(x.clientDataJSON),type:c.type};
+        if(r.op==='create')d.attestationObject=enc(x.attestationObject);
+        else{d.authenticatorData=enc(x.authenticatorData);d.signature=enc(x.signature);d.userHandle=x.userHandle?enc(x.userHandle):null}
+        pkEnd(r.id,true,d);
+      }).catch(function(e){pkEnd(r.id,false,(e&&e.name)||'Error')});
+    }catch(e){pkEnd(r.id,false,(e&&e.name)||'Error')}
+  }
 
   function pushInit(){
     if(iOS&&!standalone){if(!snoozed('install'))setTimeout(function(){showSheet('install')},2500);return}

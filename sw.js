@@ -1,5 +1,5 @@
 // Studio Kita – service worker: buka cepat (cache) + push notification.
-const EXEC='https://script.google.com/macros/s/AKfycbwpnYDsDyrCT-MhlPyBwI58klzF_5hxRIg8bC_bCWcC7YudIes6vVhmzMyjwzsVSECQ/exec',C='sk-109',SHELL=['./','manifest.json','the-sungkars-logo.png','ios/icon-192.png','ios/icon-180.png'];
+const EXEC='https://script.google.com/macros/s/AKfycbwpnYDsDyrCT-MhlPyBwI58klzF_5hxRIg8bC_bCWcC7YudIes6vVhmzMyjwzsVSECQ/exec',C='sk-110',SHELL=['./','manifest.json','the-sungkars-logo.png','ios/icon-192.png','ios/icon-180.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)).catch(()=>{}));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('sk-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
