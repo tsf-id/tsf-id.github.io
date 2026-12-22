@@ -116,7 +116,7 @@
     else if(d&&d.tsTheme)tsSet(d.tsTheme);
     else if(d&&typeof d==='object'&&'tsUser' in d){USER=d.tsUser;USER?pushInit():pushDrop()}
   });
-  addEventListener('resize',inset);
+  function skUpdateOwnFrame418(w){try{var f=$('app').contentWindow;for(var i=0;i<6&&w;i++){if(w===f)return true;var p=w.parent;if(p===w)return false;w=p}}catch(e){}return false} addEventListener('message',function(e){if(!/^https:\/\/[a-z0-9.-]+\.googleusercontent\.com$/i.test(e.origin)||!skUpdateOwnFrame418(e.source))return;var d=e.data;if(!d||typeof d!=='object')return;if(d.skUpdateBridgeV418===1){try{e.source.postMessage({skUpdateBridgeAckV418:1},e.origin)}catch(x){}return}if(d.skUpdateReloadV418!==1)return;if(pkBusy||!sheet.hidden){try{e.source.postMessage({skUpdateReloadAckV418:0},e.origin)}catch(x){}return}try{e.source.postMessage({skUpdateReloadAckV418:1},e.origin)}catch(x){}W=null;WO='*';load.className='';$('app').src=EXEC+'?skReload='+Date.now();setTimeout(off,15000)}); addEventListener('resize',inset);
   setTimeout(off,15000);
 
   // ---- Lencana ikon & kembali ke app ----
