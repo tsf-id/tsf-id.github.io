@@ -100,6 +100,7 @@
     else if(d&&d.tsPk)pkReq(d.tsPk);
     else if(d&&d.tsKeepGet){if(SAFE)send({tsKeep:keepGet()})}
     else if(d&&d.tsKeepSet){if(SAFE)keepSet(d.tsKeepSet)}
+    else if(d&&d.tsAlarm)enNotif(d.tsAlarm);
     else if(d&&d.tsTheme)tsSet(d.tsTheme);
     else if(d&&typeof d==='object'&&'tsUser' in d){USER=d.tsUser;USER?pushInit():pushDrop()}
   });
@@ -167,6 +168,37 @@
         pkEnd(r.id,true,d);
       }).catch(function(e){pkEnd(r.id,false,(e&&e.name)||'Error')});
     }catch(e){pkEnd(r.id,false,(e&&e.name)||'Error')}
+  }
+
+  // ---- Notifikasi ENABAH: untuk semua orang, tanpa login ----
+  var EN_TX={
+    id:{t:'Nyalakan notifikasi ENABAH',p:'Pengingat waktu shalat, dzikir, tilawah, dan puasa sunnah langsung di layar kunci.',y:'Aktifkan',n:'Nanti',it:'Pasang di iPhone dulu',ip:'Ketuk Bagikan di Safari, lalu pilih Tambah ke Layar Utama. Buka dari ikon itu, lalu nyalakan notifikasinya.',iy:'Mengerti'},
+    en:{t:'Turn on ENABAH notifications',p:'Reminders for prayer times, dhikr, Quran reading and sunnah fasts on your lock screen.',y:'Turn on',n:'Later',it:'Install on iPhone first',ip:'Tap Share in Safari, then choose Add to Home Screen. Open the app from that icon and turn notifications on.',iy:'Got it'},
+    ar:{t:'تفعيل إشعارات إنابة',p:'تذكير بأوقات الصلاة والأذكار والتلاوة وصيام السنة على شاشة القفل.',y:'تفعيل',n:'لاحقًا',it:'ثبّت التطبيق على iPhone أولًا',ip:'اضغط مشاركة في Safari ثم اختر إضافة إلى الشاشة الرئيسية. افتح التطبيق من تلك الأيقونة وفعّل الإشعارات.',iy:'حسنًا'}};
+  function enSheet(x,install,ya,tidak){
+    if(!sheet.hidden){tidak&&tidak();return}
+    $('shT').textContent=install?x.it:x.t;$('shP').textContent=install?x.ip:x.p;$('shOk').textContent=install?x.iy:x.y;$('shNo').textContent=x.n;$('shNo').hidden=!!install;
+    sheetOk=ya;sheetNo=tidak;openSheet();
+  }
+  function enNotif(d){
+    var id=d.id,c=d.cfg||{},hidup=!!(c.r||(c.on&&c.l&&Object.keys(c.l).length)),x=EN_TX[c.lang]||EN_TX.id;
+    function res(w){send({tsAlarmRes:{id:id,why:w}})}
+    function kirim(){
+      navigator.serviceWorker.ready.then(function(reg){return reg.pushManager.getSubscription().then(function(s){
+        if(s||!hidup)return s;
+        return fetch(EXEC+'?pushkey=1').then(function(r){return r.json()}).then(function(k){return reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(k.k)})})})
+      }).then(function(s){if(!s)return{ok:true};return api({act:'pushEn',endpoint:s.endpoint,cfg:hidup?c:null})})
+      .then(function(r){res(r&&r.ok?(hidup?'ok':'off'):'err')}).catch(function(e){console.log('en',e);res('err')});
+    }
+    res('terima');
+    if(top!==self)return res('no');
+    if(!hidup){if(canPush&&Notification.permission==='granted')kirim();else res('off');return}
+    if(iOS&&!standalone){if(d.ask===1)enSheet(x,true,null,null);return res('install')}
+    if(!canPush)return res('no');
+    if(Notification.permission==='granted'&&d.ask!==2)return kirim();
+    if(Notification.permission==='denied')return res('denied');
+    if(!d.ask)return res('default');
+    enSheet(x,false,function(){Notification.requestPermission().then(function(p){if(p==='granted')kirim();else res(p==='denied'?'denied':'default')})},function(){res('default')});
   }
 
   function pushInit(){
