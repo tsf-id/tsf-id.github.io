@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-versi="329166e26d"><head><meta charset="utf-8"><title>Sirah Nabi dari Ar-Rahiq</title>
+<html lang="id" data-versi="51dcd888e4"><head><meta charset="utf-8"><title>Sirah Nabi dari Ar-Rahiq</title>
 <meta name="claude:search" content="Sirah Nabi Muhammad bergambar gerak, dibagi per bab. Layar demi layar, kamera mendekat dan menjauh mengikuti cerita, dengan suara suasana, ayat, dan nomor halaman kitab.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Inter:wght@400;500;600;700&display=swap">
@@ -22,7 +22,7 @@ h1{font-size:25px;line-height:1.2;margin:0 0 8px;font-weight:700;letter-spacing:
 #tx p{margin:0 0 10px;text-wrap:pretty}
 .ay{background:var(--p2);border-radius:14px;padding:10px 14px 12px;margin:4px 0 10px;display:grid;grid-template-columns:1fr 44px;gap:4px 12px;align-items:center}
 .ay b{font:400 25px/2 "Amiri Quran",serif;direction:rtl;text-align:right;grid-column:1/-1}
-.ay span{font-size:14px;line-height:1.5;color:var(--t2)}
+.ay #qa{grid-column:1/-1;justify-self:start;width:auto;height:auto;min-height:44px;border-radius:22px;padding:6px 16px;background:var(--p);color:var(--t);font:500 14px/1.4 Inter,sans-serif;text-align:start}[lang=ar] .ay #qa,[lang=ar] #qd{font-family:Inter,"IBM Plex Sans Arabic","Geeza Pro",system-ui,sans-serif}#qd{width:100%;min-height:48px;margin-top:8px;border:1px solid var(--g);border-radius:14px;background:none;color:var(--t);font:500 15px/1.4 Inter,sans-serif;text-align:start;padding:8px 16px;cursor:pointer}#ql b{font-weight:500}.ay span{font-size:14px;line-height:1.5;color:var(--t2)}
 .ay button{width:44px;height:44px;border-radius:50%;border:0;background:var(--a);color:var(--p);display:grid;place-items:center;cursor:pointer}.ay svg{width:20px;height:20px;fill:currentColor;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .ct{font-size:14px;line-height:1.5;color:var(--a)}
 .plj{border-top:1px solid var(--g);margin-top:8px;padding-top:12px}.plj b{color:var(--a);font-size:14px;font-weight:700}#tx .plj p{margin:2px 0 4px}.plj a{font-size:13px;color:var(--t2);display:inline-block;padding:6px 0;text-underline-offset:3px}
@@ -34,7 +34,7 @@ h1{font-size:25px;line-height:1.2;margin:0 0 8px;font-weight:700;letter-spacing:
 button:disabled{opacity:.35}button:focus-visible,a:focus-visible{outline:3px solid var(--a);outline-offset:2px}
 dialog{border:0;border-radius:22px;padding:18px;width:min(440px,calc(100vw - 32px));max-height:80dvh;background:var(--p2);color:var(--t)}dialog::backdrop{background:#071518b8}
 .dk{display:flex;justify-content:space-between;align-items:center}.dk h2{margin:0;font-size:22px}.dk button{width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;display:grid;place-items:center;cursor:pointer}
-#dl{list-style:none;margin:8px 0;padding:0;display:grid;gap:8px}#dl button{width:100%;text-align:start;border:0;border-radius:14px;background:var(--p);color:var(--t);padding:12px 16px;cursor:pointer;font:16px/1.4 Inter,sans-serif;display:grid;gap:2px}#dl [aria-current]{background:var(--t);color:var(--p)}#dl span{font-size:14px;opacity:.85}dialog p{margin:10px 0 0;font-size:14px;color:var(--t2)}
+#dl,#ql{list-style:none;margin:8px 0;padding:0;display:grid;gap:8px}#dl button,#ql button{width:100%;text-align:start;border:0;border-radius:14px;background:var(--p);color:var(--t);padding:12px 16px;cursor:pointer;font:16px/1.4 Inter,sans-serif;display:grid;gap:2px}#dl [aria-current],#ql [aria-current]{background:var(--t);color:var(--p)}#dl span{font-size:14px;opacity:.85}dialog p{margin:10px 0 0;font-size:14px;color:var(--t2)}
 @media(min-width:860px){body{grid-template-rows:none;grid-template-columns:1fr 420px}#ks{height:100dvh;padding:28px;justify-content:center}#tx{flex:0 1 auto}h1{font-size:32px}}
 @media(max-height:640px) and (max-width:859px){#ks{height:62dvh;gap:8px;padding-top:10px}h1{font-size:21px}}
 .kk{animation:kk .9s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}.kk.b{animation-delay:-.9s}
@@ -74,7 +74,8 @@ dialog{border:0;border-radius:22px;padding:18px;width:min(440px,calc(100vw - 32p
 <div class="ats"><button id="tt" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="db" aria-label="Daftar bab"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></button><button id="ot" aria-label="Putar otomatis" aria-pressed="false"></button><button id="sr" aria-label="Suara suasana" aria-pressed="false"></button></div></main>
 <section id="ks"><div id="gr" aria-hidden="true"></div><div id="tx" aria-live="polite"></div>
 <div class="bw"><button id="md" aria-label="Sebelumnya"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="mj">Lanjut</button><button id="ul" aria-label="Ulangi gerak kamera"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.200-5.100M5 4v4h4"/></svg></button></div></section>
-<dialog id="dg" aria-labelledby="dj"><div class="dk"><h2 id="dj">Daftar bab</h2><button id="dt" aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><ol id="dl"></ol><p>Nabi ﷺ dan para sahabat tidak digambar.</p></dialog>
+<dialog id="dg" aria-labelledby="dj"><div class="dk"><h2 id="dj">Daftar bab</h2><button id="dt" aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><button id="qd" aria-haspopup="dialog"></button><ol id="dl"></ol><p>Nabi ﷺ dan para sahabat tidak digambar.</p></dialog>
+<dialog id="dq" aria-labelledby="dj2"><div class="dk"><h2 id="dj2">Pilih qari</h2><button id="dt2" aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><ul id="ql"></ul></dialog>
 <script>
 const jnbDerau=c=>{const n=c.sampleRate*4,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);let a=0,e=0,f=0;for(let i=0;i<n;i++){const w=Math.random()*2-1;a=.99765*a+w*.099;e=.963*e+w*.2965;f=.57*f+w*1.0527;d[i]=(a+e+f+w*.1848)*.16}const m=2000;for(let i=0;i<m;i++)d[n-m+i]=d[n-m+i]*(1-i/m)+d[i]*(i/m);return b};
 class JnbSuasana{
@@ -3895,9 +3896,9 @@ const $=i=>document.getElementById(i);
 let L=[],bab=0;
 const PR=new URLSearchParams(window.RAHIQ||location.search),BH=['id','en','ar'].includes(PR.get('b'))?PR.get('b'):'id',bi=['id','en','ar'].indexOf(BH);
 const U={
-id:{lanjut:'Lanjut',babLanjut:'Bab berikutnya',awal:'Kembali ke bab pertama',daftar:'Daftar bab',putar:'Putar otomatis',jeda:'Jeda',suara:'Suara suasana',mundur:'Sebelumnya',ulang:'Ulangi gerak kamera',tutup:'Tutup',kembali:'Kembali ke ENABAH',dengar:'Dengarkan ayat',pelajaran:'Pelajaran',layar:n=>n+' layar',hlm:'hlm. ',kitab:'Ar-Rahiq al-Makhtum',sib:'as-Siba‘i, as-Sirah an-Nabawiyyah: Durus wa ‘Ibar',cat:'Nabi ﷺ dan para sahabat tidak digambar.',judul:'Sirah Nabi dari Ar-Rahiq'},
-en:{lanjut:'Next',babLanjut:'Next chapter',awal:'Back to the first chapter',daftar:'Chapters',putar:'Play automatically',jeda:'Pause',suara:'Ambient sound',mundur:'Back',ulang:'Replay the camera move',tutup:'Close',kembali:'Back to ENABAH',dengar:'Listen to the verse',pelajaran:'Lesson',layar:n=>n+' screens',hlm:'p. ',kitab:'Ar-Raheeq al-Makhtum (Arabic edition)',sib:'as-Siba‘i, as-Sirah an-Nabawiyyah: Durus wa ‘Ibar',cat:'The Prophet ﷺ and his Companions are not depicted.',judul:'The Prophet’s life from Ar-Raheeq'},
-ar:{lanjut:'التالي',babLanjut:'الباب التالي',awal:'العودة إلى الباب الأول',daftar:'الأبواب',putar:'تشغيل تلقائي',jeda:'إيقاف مؤقت',suara:'أصوات المكان',mundur:'السابق',ulang:'إعادة حركة الكاميرا',tutup:'إغلاق',kembali:'العودة إلى ENABAH',dengar:'استمع إلى الآية',pelajaran:'عبرة',layar:n=>'عدد الشاشات: '+n,hlm:'ص ',kitab:'الرحيق المختوم',sib:'السباعي، السيرة النبوية: دروس وعبر',cat:'لا يُصوَّر النبي ﷺ ولا أصحابه.',judul:'السيرة النبوية من الرحيق المختوم'}}[BH];
+id:{lanjut:'Lanjut',babLanjut:'Bab berikutnya',awal:'Kembali ke bab pertama',daftar:'Daftar bab',putar:'Putar otomatis',jeda:'Jeda',suara:'Suara suasana',mundur:'Sebelumnya',ulang:'Ulangi gerak kamera',tutup:'Tutup',kembali:'Kembali ke ENABAH',dengar:'Dengarkan ayat',qari:'Qari',pilih:'Pilih qari',gagal:n=>'Suara '+n+' belum bisa dimuat. Diputar Mishary Alafasy.',pelajaran:'Pelajaran',layar:n=>n+' layar',hlm:'hlm. ',kitab:'Ar-Rahiq al-Makhtum',sib:'as-Siba‘i, as-Sirah an-Nabawiyyah: Durus wa ‘Ibar',cat:'Nabi ﷺ dan para sahabat tidak digambar.',judul:'Sirah Nabi dari Ar-Rahiq'},
+en:{lanjut:'Next',babLanjut:'Next chapter',awal:'Back to the first chapter',daftar:'Chapters',putar:'Play automatically',jeda:'Pause',suara:'Ambient sound',mundur:'Back',ulang:'Replay the camera move',tutup:'Close',kembali:'Back to ENABAH',dengar:'Listen to the verse',qari:'Reciter',pilih:'Choose a reciter',gagal:n=>n+' could not be loaded. Playing Mishary Alafasy.',pelajaran:'Lesson',layar:n=>n+' screens',hlm:'p. ',kitab:'Ar-Raheeq al-Makhtum (Arabic edition)',sib:'as-Siba‘i, as-Sirah an-Nabawiyyah: Durus wa ‘Ibar',cat:'The Prophet ﷺ and his Companions are not depicted.',judul:'The Prophet’s life from Ar-Raheeq'},
+ar:{lanjut:'التالي',babLanjut:'الباب التالي',awal:'العودة إلى الباب الأول',daftar:'الأبواب',putar:'تشغيل تلقائي',jeda:'إيقاف مؤقت',suara:'أصوات المكان',mundur:'السابق',ulang:'إعادة حركة الكاميرا',tutup:'إغلاق',kembali:'العودة إلى ENABAH',dengar:'استمع إلى الآية',qari:'القارئ',pilih:'اختر القارئ',gagal:n=>'تعذّر تحميل تلاوة '+n+'. التلاوة الآن لمشاري العفاسي.',pelajaran:'عبرة',layar:n=>'عدد الشاشات: '+n,hlm:'ص ',kitab:'الرحيق المختوم',sib:'السباعي، السيرة النبوية: دروس وعبر',cat:'لا يُصوَّر النبي ﷺ ولا أصحابه.',judul:'السيرة النبوية من الرحيق المختوم'}}[BH];
 document.documentElement.lang=BH;document.documentElement.dir=BH==='ar'?'rtl':'ltr';document.title=U.judul;
 const NL={Tabuk:['Tabuk','تبوك'],'Al-Hijr':['Al-Hijr','الحِجر'],Ailah:['Aylah','أيلة'],Fadak:['Fadak','فدك'],'Wadil Qura':['Wadi al-Qura','وادي القرى'],'Taima’':['Tayma','تيماء'],'Ma‘an':['Ma‘an','معان'],'Mu’tah':['Mu’tah','مؤتة'],Juhfah:['Al-Juhfah','الجحفة'],'Marr azh-Zhahran':['Marr az-Zahran','مر الظهران'],Mesir:['Egypt','مصر'],Persia:['Persia','فارس'],Romawi:['Rome','الروم'],Bahrain:['Bahrain','البحرين'],Yamamah:['Yamamah','اليمامة'],Oman:['Oman','عُمان'],Khaibar:['Khaybar','خيبر'],Ghathafan:['Ghatafan','غطفان'],'Dumatul Jandal':['Dumat al-Jandal','دومة الجندل'],Syam:['Syria','الشام'],Madain:['Al-Mada’in','المدائن'],Parit:['Trench','الخندق'],'Gunung Sal‘':['Mount Sal‘','جبل سلع'],'Bani Quraizhah':['Banu Qurayzah','بنو قريظة'],Quraisy:['Quraysh','قريش'],'Gunung Uhud':['Mount Uhud','جبل أحد'],'Kaum muslimin':['Muslims','المسلمون'],'Bukit pemanah':['Archers’ hill','جبل الرماة'],Madinah:['Madinah','المدينة'],Badar:['Badr','بدر'],'Baitul Maqdis':['Jerusalem','بيت المقدس'],Tsaur:['Thawr','ثور'],Quba:['Quba','قباء'],Thaif:['Ta’if','الطائف'],Makkah:['Makkah','مكة'],Yatsrib:['Yathrib','يثرب'],Abwa:['Al-Abwa','الأبواء'],Bushra:['Busra','بصرى'],'Sana‘a':['Sanaa','صنعاء'],'Syu‘aibah':['Shu‘aybah','الشعيبة'],Habasyah:['Abyssinia','الحبشة']};
 const SIB=n=>n<=51?n-13:n-14;
@@ -3962,15 +3963,24 @@ function kamera(pindah){
   else gerak(kam,a,1300,()=>lanjut(0));
 }
 function suara(){if(su)su.main(bunyi?L[i].w:'')}
+// Qari: Alafasy ada di folder ini, yang lain diputar langsung dari quran.com
+const VQ='https://verses.quran.com/',QARI=[['alafasy','','Mishary Alafasy','مشاري العفاسي'],['sudais',VQ+'Sudais/mp3/','Abdurrahman as-Sudais','عبد الرحمن السديس'],['shuraym',VQ+'Shuraym/mp3/','Saud asy-Syuraim','سعود الشريم','Saud ash-Shuraym'],['husary','https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/','Mahmud Khalil al-Husary','محمود خليل الحصري'],['minshawi',VQ+'Minshawi/Murattal/mp3/','Muhammad Shiddiq al-Minsyawi','محمد صديق المنشاوي','Muhammad Siddiq al-Minshawi'],['abdulbasit',VQ+'AbdulBaset/Murattal/mp3/','Abdul Basith Abdus Samad','عبد الباسط عبد الصمد','Abdul Basit Abdus Samad'],['shatri',VQ+'Shatri/mp3/','Abu Bakar asy-Syathri','أبو بكر الشاطري','Abu Bakr ash-Shatri'],['rifai',VQ+'Rifai/mp3/','Hani ar-Rifa‘i','هاني الرفاعي']];
+const qari=()=>{let k='';try{k=localStorage.rahiqQari}catch(e){}return QARI.find(q=>q[0]===k)||QARI[0]},namaQ=q=>BH==='ar'?q[3]:BH==='en'&&q[4]||q[2];
+function pasangQari(){$('qd').textContent=U.qari+': '+namaQ(qari());const b=$('qa');if(b)b.textContent=U.qari+': '+namaQ(qari())}
+function bukaQari(){setOto(false);berhentiAyat();const k=qari()[0];$('ql').innerHTML=QARI.map(q=>`<li><button data-q="${q[0]}"${q[0]===k?' aria-current="true"':''}><b>${namaQ(q)}</b></button></li>`).join('');if($('dg').open)$('dg').close();$('dq').showModal()}
 function berhentiAyat(){if(ayat){const x=ayat;ayat=null;x.pause();if(su)su.m.gain.setTargetAtTime(.9,ac.currentTime,.5);const b=$('ab');if(b)b.innerHTML=ik('main')}}
 function bacaAyat(lalu){
   berhentiAyat();const s=L[i];if(!s.y)return lalu&&lalu();
   const b=$('ab'),x=new Audio();ayat=x;let n=0;
   if(su)su.m.gain.setTargetAtTime(.25,ac.currentTime,.3);
   const usai=()=>{if(su)su.m.gain.setTargetAtTime(.9,ac.currentTime,.5);if(b)b.innerHTML=ik('main')};
-  const putar=()=>{const [q,v]=s.y[n].split(':');x.src=q.padStart(3,0)+v.padStart(3,0)+'.mp3';x.play().catch(()=>{if(ayat!==x)return;usai();ayat=null;lalu&&setTimeout(lalu,4000)})};
+  const Q=qari(),berkas=m=>{const [q,v]=s.y[m].split(':');return q.padStart(3,0)+v.padStart(3,0)+'.mp3'};let lokal=!Q[1],jq=0;
+  const mundurQ=()=>{if(ayat!==x||lokal)return;lokal=true;const w=$('qa');if(w)w.textContent=U.gagal(namaQ(Q));putar()};
+  const putar=()=>{clearTimeout(jq);const m=n,dari=lokal;x.src=(lokal?'':Q[1])+berkas(n);if(!lokal){jq=setTimeout(mundurQ,9000);if(n+1<s.y.length){const d=new Audio();d.preload='auto';d.src=Q[1]+berkas(n+1)}}
+    x.play().catch(e=>{if(ayat!==x||m!==n||dari!==lokal)return;if(!lokal&&e.name!=='NotAllowedError')return mundurQ();clearTimeout(jq);usai();ayat=null;lalu&&setTimeout(lalu,4000)})};
+  x.onplaying=()=>clearTimeout(jq);
   x.onended=()=>{if(ayat!==x)return;if(++n<s.y.length)return putar();usai();ayat=null;lalu&&lalu()};
-  x.onpause=()=>{if(ayat!==x)usai()};
+  x.onpause=()=>{if(ayat!==x){clearTimeout(jq);usai()}};
   if(b)b.innerHTML=ik('jeda');putar();
 }
 function jadwal(){
@@ -3983,10 +3993,10 @@ function ke(n){
   try{localStorage.rahiqPos2=bab+','+n}catch(e){}
   if(n<0||n>=L.length)return;berhentiAyat();const s=L[n],baru=ada!==s.a;i=n;
   $('gr').innerHTML=L.map((_,k)=>`<i class="${k<=n?'l':''}"></i>`).join('');
-  $('tx').innerHTML=`<h1>${s.j}</h1><p>${s.t}</p>`+(s.y?`<div class="ay"><b lang="ar">${s.y.map(k=>AY[k][0]).join(' ۝ ')}</b><span>${bi<2?s.y.map(k=>AY[k][bi+1]).join(' ')+' ('+rujukAyat(s.y)+')':rujukAyat(s.y)}</span><button id="ab" aria-label="${U.dengar}">${ik('main')}</button></div>`:'')+(s.n?`<p class="ct">${s.n}</p>`:'')+`<div class="rf"><a href="https://shamela.ws/book/9820/${s.h-2}" target="_blank" rel="noopener">${U.kitab}, ${U.hlm}${s.h}</a></div>`+(s.p?`<div class="plj"><b>${U.pelajaran}</b><p>${s.p[0]}</p><a href="https://shamela.ws/book/20364/${SIB(s.p[1])}" target="_blank" rel="noopener">${U.sib}, ${U.hlm}${s.p[1]}</a></div>`:'');
+  $('tx').innerHTML=`<h1>${s.j}</h1><p>${s.t}</p>`+(s.y?`<div class="ay"><b lang="ar">${s.y.map(k=>AY[k][0]).join(' ۝ ')}</b><span>${bi<2?s.y.map(k=>AY[k][bi+1]).join(' ')+' ('+rujukAyat(s.y)+')':rujukAyat(s.y)}</span><button id="ab" aria-label="${U.dengar}">${ik('main')}</button><button id="qa" aria-haspopup="dialog">${U.qari}: ${namaQ(qari())}</button></div>`:'')+(s.n?`<p class="ct">${s.n}</p>`:'')+`<div class="rf"><a href="https://shamela.ws/book/9820/${s.h-2}" target="_blank" rel="noopener">${U.kitab}, ${U.hlm}${s.h}</a></div>`+(s.p?`<div class="plj"><b>${U.pelajaran}</b><p>${s.p[0]}</p><a href="https://shamela.ws/book/20364/${SIB(s.p[1])}" target="_blank" rel="noopener">${U.sib}, ${U.hlm}${s.p[1]}</a></div>`:'');
   $('tx').scrollTop=0;sv.setAttribute('aria-label',s.j);
   $('md').disabled=!n&&!bab;$('mj').textContent=n<L.length-1?U.lanjut:bab<BAB.length-1?U.babLanjut:U.awal;
-  const ab=$('ab');if(ab)ab.onclick=()=>ayat?berhentiAyat():bacaAyat();
+  const ab=$('ab');if(ab){ab.onclick=()=>ayat?berhentiAyat():bacaAyat();$('qa').onclick=bukaQari}
   if(baru&&ada&&!diam&&$('tirai').animate){
     $('tirai').animate([{opacity:0},{opacity:1}],{duration:260,fill:'forwards'}).onfinish=()=>{if(i!==n)return;pasang(s);kamera(true);$('tirai').animate([{opacity:1},{opacity:0}],{duration:420,fill:'forwards'})};
   }else{pasang(s);kamera(baru)}
@@ -3999,7 +4009,7 @@ const maju=()=>i<L.length-1?ke(i+1):bukaBab((bab+1)%BAB.length);
 $('mj').onclick=maju;$('md').onclick=()=>i?ke(i-1):bab&&bukaBab(bab-1,BAB[bab-1].L.length-1);
 $('ul').onclick=()=>kamera(true);$('sr').onclick=()=>setSuara(!bunyi);
 $('ot').onclick=()=>{if(!oto&&!bunyi)setSuara(true);setOto(!oto)};
-window.JAMS=1;const rt=BH==='ar'?-1:1;addEventListener('keydown',e=>{if($('dg').open)return;if(e.key==='ArrowRight')ke(i+rt);if(e.key==='ArrowLeft')ke(i-rt)});
+window.JAMS=1;const rt=BH==='ar'?-1:1;addEventListener('keydown',e=>{if($('dg').open||$('dq').open)return;if(e.key==='ArrowRight')ke(i+rt);if(e.key==='ArrowLeft')ke(i-rt)});
 const ro=new ResizeObserver(()=>{const g=gk;siapkan(muat);if(g)gerak(g.dari,g.ke,g.ms,g.lalu,Math.min(g.ms,performance.now()-g.t0));else bidik(kam)});ro.observe(pg);
 $('sr').innerHTML=ik('off');setOto(false);
 [['db','daftar'],['sr','suara'],['md','mundur'],['ul','ulang'],['dt','tutup']].forEach(([a,b])=>$(a).setAttribute('aria-label',U[b]));$('dj').textContent=U.daftar;
@@ -4008,11 +4018,13 @@ $('sr').innerHTML=ik('off');setOto(false);
 {const R=document.documentElement,cs=getComputedStyle(R),an=v=>{v=v.trim();if(v[0]==='#'){if(v.length<6)v='#'+[...v.slice(1)].map(c=>c+c).join('');return[1,3,5].map(i=>parseInt(v.slice(i,i+2),16))}return v.match(/[\d.]+/g).slice(0,3).map(Number)},lu=c=>c.map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0),ks=(a,b)=>{a=lu(a);b=lu(b);return(Math.max(a,b)+.05)/(Math.min(a,b)+.05)},am=n=>an(cs.getPropertyValue(n)),P1=am('--p'),P2=am('--p2'),T1=am('--t');
 for(const n of['--t2','--a']){let c=am(n);const c0=c;for(let m=0;m<=1.001&&Math.min(ks(c,P1),ks(c,P2))<4.6;m+=.05)c=c0.map((v,i)=>Math.round(v+(T1[i]-v)*m));R.style.setProperty(n,`rgb(${c.join()})`)}window.KONTRAS=()=>[ks(am('--t'),P1),ks(am('--t'),P2),ks(am('--t2'),P1),ks(am('--t2'),P2),ks(am('--a'),P1)].map(v=>+v.toFixed(1))}
 if(PR.get('m')==='terang'){document.documentElement.style.colorScheme='light';document.documentElement.style.setProperty('--g','#0000002b')}
-if(PR.get('app')){const t=$('tt');t.hidden=false;t.setAttribute('aria-label',U.kembali);t.onclick=()=>{window.RAHIQ_STOP&&RAHIQ_STOP();parent.postMessage({rahiq:'tutup'},'*')};addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dg').open)t.click()})}}
+if(PR.get('app')){const t=$('tt');t.hidden=false;t.setAttribute('aria-label',U.kembali);t.onclick=()=>{window.RAHIQ_STOP&&RAHIQ_STOP();parent.postMessage({rahiq:'tutup'},'*')};addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dg').open&&!$('dq').open)t.click()})}}
 $('dg').querySelector('p').textContent=U.cat;
 function bukaBab(b,n=0){bab=b;L=BAB[b].L;window.KISAH=L;ke(n)}
 $('db').onclick=()=>{$('dl').innerHTML=BAB.map((b,k)=>`<li><button data-b="${k}"${k===bab?' aria-current="true"':''}><b>${b.j}</b><span>${U.layar(b.L.length)}, ${b.r.replace('hlm. ',U.hlm)}</span></button></li>`).join('');setOto(false);berhentiAyat();$('dg').showModal()};
 $('dl').onclick=e=>{const b=e.target.closest('button');if(b){$('dg').close();bukaBab(+b.dataset.b)}};
+$('dj2').textContent=U.pilih;$('dt2').setAttribute('aria-label',U.tutup);pasangQari();$('qd').onclick=bukaQari;$('dt2').onclick=()=>$('dq').close();$('dq').onclick=e=>{if(e.target===$('dq'))$('dq').close()};
+$('ql').onclick=e=>{const b=e.target.closest('button');if(!b)return;try{localStorage.rahiqQari=b.dataset.q}catch(e){}pasangQari();$('dq').close();bacaAyat()};
 $('dt').onclick=()=>$('dg').close();$('dg').onclick=e=>{if(e.target===$('dg'))$('dg').close()};
 {let p=[0,0];try{if(!localStorage.rahiqPos2&&localStorage.rahiqPos){const q=localStorage.rahiqPos.split(',').map(Number);if(q[0]>=0)localStorage.rahiqPos2=(q[0]+2)+','+q[1]}p=(localStorage.rahiqPos2||'0,0').split(',').map(Number)}catch(e){}if(PR.get('awal')||!BAB[p[0]]||!BAB[p[0]].L[p[1]])p=[0,0];bukaBab(p[0],p[1])}
 if(parent!==window){document.addEventListener('visibilitychange',()=>{if(document.hidden){setOto(false);berhentiAyat();if(ac)ac.suspend()}else if(ac&&bunyi)ac.resume()});window.RAHIQ_STOP=()=>{setOto(false);berhentiAyat();jamS.forEach(clearTimeout);if(ac)ac.close()}}
