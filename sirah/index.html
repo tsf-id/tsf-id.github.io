@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-versi="5bffb24213"><head><meta charset="utf-8"><title>Sirah Nabi dari Ar-Rahiq</title>
+<html lang="id" data-versi="329166e26d"><head><meta charset="utf-8"><title>Sirah Nabi dari Ar-Rahiq</title>
 <meta name="claude:search" content="Sirah Nabi Muhammad bergambar gerak, dibagi per bab. Layar demi layar, kamera mendekat dan menjauh mengikuti cerita, dengan suara suasana, ayat, dan nomor halaman kitab.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Inter:wght@400;500;600;700&display=swap">
@@ -9,7 +9,7 @@
 html,body{height:100%}
 body{margin:0;background:var(--p);color:var(--t);font:16px/1.6 Inter,system-ui,sans-serif;display:grid;grid-template-rows:minmax(230px,1fr) auto;height:100dvh;overflow:hidden}
 #pg{position:relative;overflow:hidden;background:#d9a066}
-#pg svg{direction:ltr;position:absolute;inset:0;width:100%;height:100%;display:block}
+#sv{direction:ltr;position:absolute;inset:0;overflow:hidden;contain:strict}#sv .lp{position:absolute;left:0;top:0;display:block;overflow:hidden;transform-origin:0 0;will-change:transform;backface-visibility:hidden}#sv .df{position:absolute;width:0;height:0}#mlm{position:absolute;inset:0;background:#0d1638}
 #pg::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 95% at 50% 42%,transparent 58%,#1a0d0640),linear-gradient(transparent 70%,#1a0d0638)}
 #tirai{z-index:1;position:absolute;inset:0;background:var(--p);opacity:0;pointer-events:none}
 .ats{z-index:2;position:absolute;inset:12px 12px auto;display:flex;justify-content:flex-end;gap:8px}
@@ -46,9 +46,9 @@ dialog{border:0;border-radius:22px;padding:18px;width:min(440px,calc(100vw - 32p
 .tb{animation:tb 14s linear infinite}@keyframes tb{from{transform:translate(420px,-150px)}to{transform:translate(-640px,130px)}}
 .jt{animation:jt 1.5s ease-in infinite}@keyframes jt{0%{transform:translate(0,0);opacity:0}8%{opacity:1}90%{opacity:1}100%{transform:translate(-60px,330px);opacity:0}}
 .db{animation:db 5s ease-out infinite}@keyframes db{0%{transform:translate(0,0) scale(.5);opacity:0}25%{opacity:.5}100%{transform:translate(90px,-46px) scale(1.9);opacity:0}}
-.kl{animation:kl 3s ease-in-out infinite alternate}@keyframes kl{from{opacity:.25}to{opacity:1}}
-.pd{animation:pd 5s ease-in-out infinite alternate}@keyframes pd{from{opacity:.45}to{opacity:.9}}
-.aw{animation:aw 60s linear infinite alternate}@keyframes aw{to{transform:translateX(120px)}}
+.kl{animation:kl 3s steps(30) infinite alternate}@keyframes kl{from{opacity:.25}to{opacity:1}}
+.pd{animation:pd 5s steps(36) infinite alternate}@keyframes pd{from{opacity:.45}to{opacity:.9}}
+.aw{animation:aw 60s steps(480) infinite alternate}@keyframes aw{to{transform:translateX(120px)}}
 .rt{stroke-dasharray:1;stroke-dashoffset:1;animation:rt 6.500s .8s ease-in-out forwards}@keyframes rt{to{stroke-dashoffset:0}}
 .gj,.gj .bd,.gj .kf,.gj .ks,#mlm{transition:transform 1.3s ease-in-out,opacity 1.3s}
 .gj .kf{transform-box:fill-box;transform-origin:50% 100%}.gj .ks{opacity:0}
@@ -70,7 +70,7 @@ dialog{border:0;border-radius:22px;padding:18px;width:min(440px,calc(100vw - 32p
 .ats button[hidden]{display:none}[dir=rtl] #tt svg{transform:scaleX(-1)}
 @media(max-width:300px){.ats{inset:8px 8px auto;gap:4px}#ks{padding-inline:14px}h1{font-size:21px}}
 </style></head><body>
-<main id="pg"><svg id="sv" preserveAspectRatio="xMidYMid slice" role="img"></svg><div id="tirai"></div>
+<main id="pg"><div id="sv" role="img"></div><div id="tirai"></div>
 <div class="ats"><button id="tt" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="db" aria-label="Daftar bab"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></button><button id="ot" aria-label="Putar otomatis" aria-pressed="false"></button><button id="sr" aria-label="Suara suasana" aria-pressed="false"></button></div></main>
 <section id="ks"><div id="gr" aria-hidden="true"></div><div id="tx" aria-live="polite"></div>
 <div class="bw"><button id="md" aria-label="Sebelumnya"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="mj">Lanjut</button><button id="ul" aria-label="Ulangi gerak kamera"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.200-5.100M5 4v4h4"/></svg></button></div></section>
@@ -3906,37 +3906,50 @@ if(bi)BAB.forEach((b,x)=>{const t=(TR[BH]||{})[x];if(!t)return;b.j=t.j;b.L.forEa
 
 
 const diam=matchMedia('(prefers-reduced-motion: reduce)').matches,sv=$('sv'),pg=$('pg');
-let i=0,ada='',kam=[500,400,900],raf=0,lap=[],oto=false,jam=0,ac=null,su=null,bunyi=false,ayat=null;
+let i=0,ada='',kam=[500,400,900],lap=[],oto=false,jam=0,ac=null,su=null,bunyi=false,ayat=null;
 const IK={on:'<path d="M4 9.500v5h3.500l5 4v-13l-5 4zM16 9a4.500 4.500 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11"/>',off:'<path d="M4 9.500v5h3.500l5 4v-13l-5 4zM16.500 9.500l5 5M21.500 9.500l-5 5"/>',main:'<path d="M8 5.500v13l10.500-6.500z"/>',jeda:'<path d="M8.500 6v12M15.500 6v12"/>'};
 const ik=n=>`<svg viewBox="0 0 24 24">${IK[n]}</svg>`;
 
-function bidik([x,y,w]){
-  kam=[x,y,w];
-  const r=pg.clientWidth/pg.clientHeight,h=r>1.15?w/1.15:w/r,l=h*r;
-  sv.setAttribute('viewBox',[x-l/2,y-h/2,l,h].map(q=>q.toFixed(2)).join(' '));
-  for(const [k,g] of lap){ // lapis jauh bergeser dan membesar lebih sedikit
-    const s=Math.pow(w/900,1-k);
-    g.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${s.toFixed(4)}) translate(${(-(500+(x-500)*k)).toFixed(2)} ${(-(420+(y-420)*k)).toFixed(2)})`);
+// Tiap lapis dilukis sekali pada ukuran terbesarnya, lalu digeser dan diperkecil lewat transform CSS (kerja GPU, tidak melukis ulang).
+const ukur=(k,[x,y,w])=>{const W=pg.clientWidth,H=pg.clientHeight,r=W/H,l=r>1.15?w/1.15*r:w;return [W/l*Math.pow(w/900,1-k),500+(x-500)*k,420+(y-420)*k,W/2,H/2]};
+const letak=(q,c)=>{const [S,a,b,X,Y]=ukur(q.k,c),z=S/q.r;return `translate3d(${(X+S*(q.x-a)).toFixed(2)}px,${(Y+S*(q.y-b)).toFixed(2)}px,0) scale(${z.toFixed(5)})`};
+let muat=[],gk=null;
+const tampung=c=>muat.some(q=>q.join()===c.join());
+function siapkan(C){ // ukuran bidang gambar untuk semua posisi kamera di adegan ini
+  muat=C;const d=devicePixelRatio||1,hemat=Math.min(1,2/d);
+  for(const q of lap){
+    const U=C.map(c=>ukur(q.k,c));
+    const x0=Math.min(...U.map(u=>u[1]-u[3]/u[0])),x1=Math.max(...U.map(u=>u[1]+u[3]/u[0])),y0=Math.min(...U.map(u=>u[2]-u[4]/u[0])),y1=Math.max(...U.map(u=>u[2]+u[4]/u[0]));
+    q.x=x0-4;q.y=y0-4;const w=x1-x0+8,h=y1-y0+8;
+    q.r=Math.max(...U.map(u=>u[0]))*hemat;q.r*=Math.min(1,Math.sqrt(7e6/(w*h*q.r*q.r*d*d)));
+    q.g.setAttribute('viewBox',[q.x,q.y,w,h].map(v=>v.toFixed(2)).join(' '));
+    q.g.style.width=(w*q.r).toFixed(2)+'px';q.g.style.height=(h*q.r).toFixed(2)+'px';
   }
 }
-function gerak(dari,ke,ms,lalu){
-  cancelAnimationFrame(raf);
+const campur=(A,B,p)=>{const e=p<.5?4*p*p*p:1-Math.pow(2-2*p,3)/2;return [A[0]+(B[0]-A[0])*e,A[1]+(B[1]-A[1])*e,A[2]*Math.pow(B[2]/A[2],e)]};
+function henti(){if(gk){const g=gk;gk=null;kam=campur(g.dari,g.ke,Math.min(1,(performance.now()-g.t0)/g.ms));clearTimeout(g.jam);g.an.forEach(a=>a.cancel())}}
+function bidik(c){henti();kam=c;if(!tampung(c))siapkan([...muat,c]);for(const q of lap)q.g.style.transform=letak(q,c)}
+function gerak(dari,ke,ms,lalu,lewat=0){
+  henti();
   if(diam){bidik(ke);lalu&&lalu();return}
-  let t0=0;
-  const f=t=>{t0=t0||t;const p=Math.min(1,(t-t0)/ms),e=p<.5?4*p*p*p:1-Math.pow(2-2*p,3)/2;
-    bidik([dari[0]+(ke[0]-dari[0])*e,dari[1]+(ke[1]-dari[1])*e,dari[2]*Math.pow(ke[2]/dari[2],e)]);
-    if(p<1)raf=requestAnimationFrame(f);else lalu&&lalu()};
-  raf=requestAnimationFrame(f);
+  if(!tampung(dari)||!tampung(ke))siapkan([...muat,dari,ke]);
+  const n=Math.max(12,Math.min(60,Math.round(ms/160))),P=Array.from({length:n+1},(_,k)=>campur(dari,ke,k/n));
+  for(const q of lap)q.g.style.transform=letak(q,ke);
+  const an=lap.map(q=>{const a=q.g.animate(P.map(c=>({transform:letak(q,c)})),{duration:ms});if(lewat)a.currentTime=lewat;return a});
+  const g=gk={dari,ke,ms,lalu,an,t0:performance.now()-lewat};
+  g.jam=setTimeout(()=>{if(gk!==g)return;gk=null;kam=ke;lalu&&lalu()},ms-lewat);
 }
 function pasang(s){
   const A=ADEGAN[s.a];
-  if(ada!==s.a){ada=s.a;bibit=7;
-    const lp=A.L(),gb=a=>lp.filter(q=>!!q[2]===a).map(([k,h])=>`<g data-k="${k}">${h}</g>`).join('');
-    sv.innerHTML=gb(false)+'<defs><radialGradient id="cahaya"><stop offset="0" stop-color="#ffeab6" stop-opacity=".95"/><stop offset=".45" stop-color="#ffe2a0" stop-opacity=".5"/><stop offset="1" stop-color="#ffe2a0" stop-opacity="0"/></radialGradient></defs><rect id="mlm" x="-3000" y="-3000" width="8000" height="8000" fill="#0d1638"/>'+gb(true);
+  const k0=L.indexOf(s);let m0=k0,m1=k0;while(m0>0&&L[m0-1].a===s.a)m0--;while(m1<L.length-1&&L[m1+1].a===s.a)m1++;
+  const semua=L.slice(m0,m1+1).flatMap(q=>q.c);
+  if(ada!==s.a){ada=s.a;bibit=7;henti();
+    const lp=A.L(),gb=a=>lp.filter(q=>!!q[2]===a).map(([k,h])=>`<svg class="lp" data-k="${k}">${h}</svg>`).join('');
+    sv.innerHTML='<svg class="df"><defs><radialGradient id="cahaya"><stop offset="0" stop-color="#ffeab6" stop-opacity=".95"/><stop offset=".45" stop-color="#ffe2a0" stop-opacity=".5"/><stop offset="1" stop-color="#ffe2a0" stop-opacity="0"/></radialGradient></defs></svg>'+gb(false)+'<div id="mlm"></div>'+gb(true);
     if(bi)sv.querySelectorAll('text').forEach(e=>{const q=NL[e.textContent];if(q)e.textContent=q[bi-1]});
     pg.style.background=`linear-gradient(${A.l[0]},${A.l[1]} 78%)`;
-    lap=[...sv.querySelectorAll('[data-k]')].map(g=>[+g.dataset.k,g]);
-  }
+    lap=[...sv.querySelectorAll('[data-k]')].map(g=>({k:+g.dataset.k,g}));siapkan(semua);
+  }else if(!semua.every(tampung))siapkan([...semua,kam]);
   sv.setAttribute('class',(A.k||'')+' '+(s.k||''));
   const q=$('pulang');if(q)q.style.display=s.k==='pulang'?'':'none';
   const ada2=(s.k||'').split(' ');sv.querySelectorAll('[data-if]').forEach(g=>{g.style.opacity=g.dataset.if.split(' ').some(k=>ada2.includes(k))?1:0});
@@ -3944,6 +3957,7 @@ function pasang(s){
 function kamera(pindah){
   const s=L[i],a=s.c[0],ms=s.d*1000/(s.c.length-1),lanjut=n=>s.c[n+1]&&gerak(s.c[n],s.c[n+1],ms,()=>lanjut(n+1));
   if(diam)return bidik(s.c[s.c.length-1]);
+  henti();
   if(pindah){bidik(a);lanjut(0)}
   else gerak(kam,a,1300,()=>lanjut(0));
 }
@@ -3986,7 +4000,7 @@ $('mj').onclick=maju;$('md').onclick=()=>i?ke(i-1):bab&&bukaBab(bab-1,BAB[bab-1]
 $('ul').onclick=()=>kamera(true);$('sr').onclick=()=>setSuara(!bunyi);
 $('ot').onclick=()=>{if(!oto&&!bunyi)setSuara(true);setOto(!oto)};
 window.JAMS=1;const rt=BH==='ar'?-1:1;addEventListener('keydown',e=>{if($('dg').open)return;if(e.key==='ArrowRight')ke(i+rt);if(e.key==='ArrowLeft')ke(i-rt)});
-const ro=new ResizeObserver(()=>bidik(kam));ro.observe(pg);
+const ro=new ResizeObserver(()=>{const g=gk;siapkan(muat);if(g)gerak(g.dari,g.ke,g.ms,g.lalu,Math.min(g.ms,performance.now()-g.t0));else bidik(kam)});ro.observe(pg);
 $('sr').innerHTML=ik('off');setOto(false);
 [['db','daftar'],['sr','suara'],['md','mundur'],['ul','ulang'],['dt','tutup']].forEach(([a,b])=>$(a).setAttribute('aria-label',U[b]));$('dj').textContent=U.daftar;
 {const w={p:'--p',q:'--p2',t:'--t',u:'--t2',a:'--a'};for(const n in w){const v=PR.get('c'+n);if(v&&/^(#[0-9a-f]{3,8}|rgba?\([\d.,\s%]+\))$/i.test(v))document.documentElement.style.setProperty(w[n],v)}
@@ -4002,7 +4016,7 @@ $('dl').onclick=e=>{const b=e.target.closest('button');if(b){$('dg').close();buk
 $('dt').onclick=()=>$('dg').close();$('dg').onclick=e=>{if(e.target===$('dg'))$('dg').close()};
 {let p=[0,0];try{if(!localStorage.rahiqPos2&&localStorage.rahiqPos){const q=localStorage.rahiqPos.split(',').map(Number);if(q[0]>=0)localStorage.rahiqPos2=(q[0]+2)+','+q[1]}p=(localStorage.rahiqPos2||'0,0').split(',').map(Number)}catch(e){}if(PR.get('awal')||!BAB[p[0]]||!BAB[p[0]].L[p[1]])p=[0,0];bukaBab(p[0],p[1])}
 if(parent!==window){document.addEventListener('visibilitychange',()=>{if(document.hidden){setOto(false);berhentiAyat();if(ac)ac.suspend()}else if(ac&&bunyi)ac.resume()});window.RAHIQ_STOP=()=>{setOto(false);berhentiAyat();jamS.forEach(clearTimeout);if(ac)ac.close()}}
-window.BUKA=bukaBab;window.KE=ke;window.UJI=()=>({ac,su,REK:window.REK});window.BIDIK=n=>{pasang(L[n]);cancelAnimationFrame(raf);return bidik};
+window.BUKA=bukaBab;window.KE=ke;window.UJI=()=>({ac,su,REK:window.REK});window.BIDIK=n=>{pasang(L[n]);henti();return bidik};
 }
 
 </script>
