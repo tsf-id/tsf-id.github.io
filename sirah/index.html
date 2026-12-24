@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-versi="f8792fb1c5"><head><meta charset="utf-8"><title>Sirah Nabi dari Ar-Rahiq</title>
+<html lang="id" data-versi="ff2de458b5"><head><meta charset="utf-8"><title>Sirah Nabi dari Ar-Rahiq</title>
 <meta name="claude:search" content="Sirah Nabi Muhammad bergambar gerak, dibagi per bab. Layar demi layar, kamera mendekat dan menjauh mengikuti cerita, dengan suara suasana, ayat, dan nomor halaman kitab.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Inter:wght@400;500;600;700&display=swap">
@@ -234,6 +234,11 @@ P.s_uhud=function(g){this.ruang(g,'luas');this.angin(g,.42);this.kain(g,.09);thi
 P.s_uhudperang=function(g){this.ruang(g,'luas');this.angin(g,.26);this.orang(g,.66,1.08);this.ulang(g,.4,.46,t=>this.derap(g,t,.18));this.ulang(g,.25,.85,t=>[2200,3400,4900].forEach((f,i)=>this.nada(g,t,f+Math.random()*300,f*.97,.32,.028/(i+1))));this.ulang(g,.6,1.8,t=>this.desir(g,t,2600,.18,.1,3))};
 P.s_kebunapi=function(g){this.angin(g,.24);this.apiKecil(g,.6);this.alun(g,{f:240,v:.4,l:[[1.7,.16],[.4,.1]]});this.jangkrik(g,.015);this.pasirKaki(g,.16,.4,.9)};
 P.s_zirah=function(g){this.alun(g,{f:200,v:.12});this.bisikan(g,.12);this.ulang(g,1.2,2.8,t=>[3100,4400,6100].forEach((f,i)=>this.nada(g,t+i*.012,f+Math.random()*200,f*.98,.24,.03/(i+1))))};
+P.s_pengepungan=function(g){this.ruang(g,'luas');this.angin(g,.26);this.orang(g,.4,1.02,2600);this.pasirKaki(g,.14,.6,.9);this.ulang(g,.7,2.2,t=>this.desir(g,t,2600,.18,.16,3));this.kain(g,.07)};
+P.s_pasukandatang=function(g){this.ruang(g,'luas');this.angin(g,.3);this.orang(g,.6,.96);this.barisan(g,.26);this.ulang(g,.44,.5,t=>this.derap(g,t,.14));this.kain(g,.06)};
+P.s_parit=function(g){this.angin(g,.3);this.orang(g,.24,1,2800);this.ulang(g,.55,.95,t=>{this.nada(g,t,120,52,.13,.34);this.desir(g,t,640,.12,.34,.9);this.desir(g,t+.26,1500,.24,.18,.7)});this.pasirKaki(g,.12)};
+P.s_badaimalam=function(g){this.ruang(g,'luas');this.angin(g,.52);this.alun(g,{f:520,v:.2,l:[[.19,.11],[.43,.05]]});this.alun(g,{t:'bandpass',f:1500,q:3,v:.1,l:[[.23,.07],[.31,500,'f']]});this.orang(g,.3,1.1,2200);this.ulang(g,.35,1,t=>this.desir(g,t,420,.2,.24,.7));this.ulang(g,1.6,3.6,t=>[1320,2110].forEach((f,i)=>this.nada(g,t+i*.02,f*(1+Math.random()*.15),f*.97,.22,.05/(i+1))))};
+P.s_lebah=function(g){this.angin(g,.2);this.alun(g,{t:'bandpass',f:235,q:9,v:1.5,l:[[5.3,.5],[.21,26,'f']]});this.alun(g,{t:'bandpass',f:470,q:12,v:.8,l:[[7.1,.3],[.17,44,'f']]});this.alun(g,{t:'bandpass',f:4200,q:2,v:.03,l:[[9,.02]]})};
 P.s_habasyah=function(g){this.angin(g,.22);this.burung(g,.045);this.ulang(g,2.6,5,t=>{for(let i=0;i<5;i++)this.nada(g,t+i*.1,980,1240,.07,.026)});this.orang(g,.07,.95,1600)};
 P.s_istana=function(g){this.ruang(g,'aula');this.orang(g,.2,.92,2600);this.alun(g,{f:160,v:.16});this.ulang(g,1.4,3.2,t=>{this.desir(g,t,1500,.05,.16,2);this.desir(g,t+.42,1400,.05,.12,2)})};
 P.s_istanahening=function(g){this.ruang(g,'aula');this.alun(g,{f:170,v:.2,l:[[.07,.06]]});this.orang(g,.035,.86,900)};
@@ -400,6 +405,26 @@ const AY={
   "Dan sungguh, Kami telah menguji orang-orang sebelum mereka, maka Allah pasti mengetahui orang-orang yang benar dan pasti mengetahui orang-orang yang dusta.",
   "But We have certainly tried those before them, and Allāh will surely make evident those who are truthful, and He will surely make evident the liars."
  ],
+ "33:9": [
+  "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱذْكُرُوا۟ نِعْمَةَ ٱللَّهِ عَلَيْكُمْ إِذْ جَآءَتْكُمْ جُنُودٌ فَأَرْسَلْنَا عَلَيْهِمْ رِيحًا وَجُنُودًا لَّمْ تَرَوْهَا ۚ وَكَانَ ٱللَّهُ بِمَا تَعْمَلُونَ بَصِيرًا",
+  "Wahai orang-orang yang beriman! Ingatlah akan nikmat Allah (yang telah dikaruniakan) kepadamu ketika bala tentara datang kepadamu, lalu Kami kirimkan kepada mereka angin topan dan bala tentara yang tidak dapat terlihat olehmu. Allah Maha Melihat apa yang kamu kerjakan.",
+  "O you who have believed, remember the favor of Allāh upon you when armies came to [attack] you and We sent upon them a wind and armies [of angels] you did not see. And ever is Allāh, of what you do, Seeing."
+ ],
+ "33:10": [
+  "إِذْ جَآءُوكُم مِّن فَوْقِكُمْ وَمِنْ أَسْفَلَ مِنكُمْ وَإِذْ زَاغَتِ ٱلْأَبْصَـٰرُ وَبَلَغَتِ ٱلْقُلُوبُ ٱلْحَنَاجِرَ وَتَظُنُّونَ بِٱللَّهِ ٱلظُّنُونَا۠",
+  "(Yaitu) ketika mereka datang kepadamu dari atas dan dari bawahmu, dan ketika penglihatan(mu) terpana dan hatimu menyesak sampai ke tenggorokan dan kamu berprasangka yang bukan-bukan terhadap Allah.",
+  "[Remember] when they came at you from above you and from below you, and when eyes shifted [in fear], and hearts reached the throats, and you assumed about Allāh [various] assumptions."
+ ],
+ "33:11": [
+  "هُنَالِكَ ٱبْتُلِىَ ٱلْمُؤْمِنُونَ وَزُلْزِلُوا۟ زِلْزَالًا شَدِيدًا",
+  "Disitulah diuji orang-orang mukmin dan digoncangkan (hatinya) dengan goncangan yang dahsyat.",
+  "There the believers were tested and shaken with a severe shaking."
+ ],
+ "33:22": [
+  "وَلَمَّا رَءَا ٱلْمُؤْمِنُونَ ٱلْأَحْزَابَ قَالُوا۟ هَـٰذَا مَا وَعَدَنَا ٱللَّهُ وَرَسُولُهُۥ وَصَدَقَ ٱللَّهُ وَرَسُولُهُۥ ۚ وَمَا زَادَهُمْ إِلَّآ إِيمَـٰنًا وَتَسْلِيمًا",
+  "Dan ketika orang-orang mukmin melihat golongan-golongan (yang bersekutu) itu, mereka berkata, \"Inilah yang dijanjikan Allah dan Rasul-Nya kepada kita.\" Dan benarlah Allah dan Rasul-Nya. Dan yang demikian itu menambah keimanan dan keislaman mereka.",
+  "And when the believers saw the companies, they said, \"This is what Allāh and His Messenger had promised us, and Allāh and His Messenger spoke the truth.\" And it increased them only in faith and acceptance."
+ ],
  "36:9": [
   "وَجَعَلْنَا مِنۢ بَيْنِ أَيْدِيهِمْ سَدًّا وَمِنْ خَلْفِهِمْ سَدًّا فَأَغْشَيْنَـٰهُمْ فَهُمْ لَا يُبْصِرُونَ",
   "Dan Kami jadikan di hadapan mereka sekat (dinding) dan di belakang mereka juga sekat, dan Kami tutup (mata) mereka sehingga mereka tidak dapat melihat.",
@@ -444,6 +469,16 @@ const AY={
   "وَإِن يَرَوْا۟ ءَايَةً يُعْرِضُوا۟ وَيَقُولُوا۟ سِحْرٌ مُّسْتَمِرٌّ",
   "Dan jika mereka (orang-orang musyrikin) melihat suatu tanda (mukjizat), mereka berpaling dan berkata, \"(Ini adalah) sihir yang terus menerus.\"",
   "And if they see a sign [i.e., miracle], they turn away and say, \"Passing magic.\""
+ ],
+ "59:5": [
+  "مَا قَطَعْتُم مِّن لِّينَةٍ أَوْ تَرَكْتُمُوهَا قَآئِمَةً عَلَىٰٓ أُصُولِهَا فَبِإِذْنِ ٱللَّهِ وَلِيُخْزِىَ ٱلْفَـٰسِقِينَ",
+  "Apa yang kamu tebang di antara pohon kurma (milik orang-orang kafir) atau yang kamu biarkan (tumbuh) berdiri di atas pokoknya, maka (itu terjadi) dengan izin Allah; dan karena Dia hendak memberikan kehinaan kepada orang-orang fasik.",
+  "Whatever you have cut down of [their] palm trees or left standing on their trunks - it was by permission of Allāh and so He would disgrace the defiantly disobedient."
+ ],
+ "59:11": [
+  "۞ أَلَمْ تَرَ إِلَى ٱلَّذِينَ نَافَقُوا۟ يَقُولُونَ لِإِخْوَٰنِهِمُ ٱلَّذِينَ كَفَرُوا۟ مِنْ أَهْلِ ٱلْكِتَـٰبِ لَئِنْ أُخْرِجْتُمْ لَنَخْرُجَنَّ مَعَكُمْ وَلَا نُطِيعُ فِيكُمْ أَحَدًا أَبَدًا وَإِن قُوتِلْتُمْ لَنَنصُرَنَّكُمْ وَٱللَّهُ يَشْهَدُ إِنَّهُمْ لَكَـٰذِبُونَ",
+  "Tidakkah engkau memperhatikan orang-orang munafik yang berkata kepada saudara-saudaranya yang kafir di antara Ahli Kitab, \"Sungguh, jika kamu diusir niscaya kami pun akan keluar bersama kamu; dan kami selama-lamanya tidak akan patuh kepada siapa pun demi kamu, dan jika kamu diperangi pasti kami akan membantumu.\" Dan Allah menyaksikan, bahwa mereka benar-benar pendusta.",
+  "Have you not considered those who practice hypocrisy, saying to their brothers [i.e., associates] who have disbelieved among the People of the Scripture, \"If you are expelled, we will surely leave with you, and we will not obey, in regard to you, anyone - ever; and if you are fought, we will surely aid you.\" But Allāh testifies that they are liars."
  ],
  "69:40": [
   "إِنَّهُۥ لَقَوْلُ رَسُولٍ كَرِيمٍ",
@@ -596,7 +631,7 @@ const AY={
   "May the hands of Abū Lahab be ruined, and ruined is he."
  ]
 };
-const SURAH={"15": ["Al-Hijr", "Al-Hijr", "الحجر"], "18": ["Al-Kahf", "Al-Kahf", "الكهف"], "19": ["Maryam", "Maryam", "مريم"], "26": ["Asy-Syu‘ara", "Ash-Shu'ara", "الشعراء"], "40": ["Ghafir", "Ghafir", "غافر"], "53": ["An-Najm", "An-Najm", "النجم"], "74": ["Al-Muddatstsir", "Al-Muddaththir", "المدثر"], "83": ["Al-Muthaffifin", "Al-Mutaffifin", "المطففين"], "96": ["Al-'Alaq", "Al-'Alaq", "العلق"], "105": ["Al-Fil", "Al-Fil", "الفيل"], "109": ["Al-Kafirun", "Al-Kafirun", "الكافرون"], "111": ["Al-Masad", "Al-Masad", "المسد"], "20": ["Taha", "Taha", "طه"], "28": ["Al-Qasas", "Al-Qasas", "القصص"], "38": ["Sad", "Sad", "ص"], "41": ["Fussilat", "Fussilat", "فصلت"], "54": ["Al-Qamar", "Al-Qamar", "القمر"], "69": ["Al-Haqqah", "Al-Haqqah", "الحاقة"], "6": ["Al-An'am", "Al-An'am", "الأنعام"], "17": ["Al-Isra", "Al-Isra", "الإسراء"], "29": ["Al-'Ankabut", "Al-'Ankabut", "العنكبوت"], "72": ["Al-Jinn", "Al-Jinn", "الجن"], "8": ["Al-Anfal", "Al-Anfal", "الأنفال"], "9": ["At-Tawbah", "At-Tawbah", "التوبة"], "36": ["Ya-Sin", "Ya-Sin", "يس"], "2": ["Al-Baqarah", "Al-Baqarah", "البقرة"], "22": ["Al-Hajj", "Al-Hajj", "الحج"], "3": ["Ali 'Imran", "Ali 'Imran", "آل عمران"]};
+const SURAH={"15": ["Al-Hijr", "Al-Hijr", "الحجر"], "18": ["Al-Kahf", "Al-Kahf", "الكهف"], "19": ["Maryam", "Maryam", "مريم"], "26": ["Asy-Syu‘ara", "Ash-Shu'ara", "الشعراء"], "40": ["Ghafir", "Ghafir", "غافر"], "53": ["An-Najm", "An-Najm", "النجم"], "74": ["Al-Muddatstsir", "Al-Muddaththir", "المدثر"], "83": ["Al-Muthaffifin", "Al-Mutaffifin", "المطففين"], "96": ["Al-'Alaq", "Al-'Alaq", "العلق"], "105": ["Al-Fil", "Al-Fil", "الفيل"], "109": ["Al-Kafirun", "Al-Kafirun", "الكافرون"], "111": ["Al-Masad", "Al-Masad", "المسد"], "20": ["Taha", "Taha", "طه"], "28": ["Al-Qasas", "Al-Qasas", "القصص"], "38": ["Sad", "Sad", "ص"], "41": ["Fussilat", "Fussilat", "فصلت"], "54": ["Al-Qamar", "Al-Qamar", "القمر"], "69": ["Al-Haqqah", "Al-Haqqah", "الحاقة"], "6": ["Al-An'am", "Al-An'am", "الأنعام"], "17": ["Al-Isra", "Al-Isra", "الإسراء"], "29": ["Al-'Ankabut", "Al-'Ankabut", "العنكبوت"], "72": ["Al-Jinn", "Al-Jinn", "الجن"], "8": ["Al-Anfal", "Al-Anfal", "الأنفال"], "9": ["At-Tawbah", "At-Tawbah", "التوبة"], "36": ["Ya-Sin", "Ya-Sin", "يس"], "2": ["Al-Baqarah", "Al-Baqarah", "البقرة"], "22": ["Al-Hajj", "Al-Hajj", "الحج"], "3": ["Ali 'Imran", "Ali 'Imran", "آل عمران"], "33": ["Al-Ahzab", "Al-Ahzab", "الأحزاب"], "59": ["Al-Hashr", "Al-Hashr", "الحشر"]};
 
 </script><script>
 // Gambar hewan dan tenda dari kisah para nabi
@@ -959,6 +994,62 @@ petaMedan:{l:['#e2c08c','#d3ab72'],L:()=>[[1,'<path d="M-1800 -1200H2800V1800H-1
 +jika('maju','<path class="kl" d="M420 640V716M392 690L420 720L448 690" stroke="#fffdf0" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
 +jika('lingkar','<path class="rt" pathLength="1" d="M600 806Q930 870 900 690T700 560L560 560" stroke="#8c2f27" stroke-width="13" fill="none" stroke-linecap="round"/><path class="kl" d="M584 536L552 560L584 584" stroke="#8c2f27" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
 +'<g font-size="28" font-weight="700" fill="#143339" text-anchor="middle"><text x="380" y="444" fill="#fffdf0">Gunung Uhud</text><text x="420" y="640">Kaum muslimin</text><text x="374" y="862">Quraisy</text><text x="720" y="778">Bukit pemanah</text></g>']]}
+});
+
+</script><script>
+// Adegan bab 30 sampai 33: utusan yang dikhianati, Bani Nadhir, Khandaq, dan Bani Quraizhah. Kaum muslimin tetap dilambangkan cahaya dan panji putih.
+const nejd=n=>({l:n?['#16204a','#5d5a86']:['#8fbfca','#fbe9bf'],L:()=>[[.08,n?bintang(150):matahari(250,160,42,'#fff6d6')+awan(690,140,1.2,'#ffffffa8')],[.35,gunung(545,n?'#36406a':'#b39b7c',n?'#29325a':'#998264',170,460)],[.7,bukit(566,n?'#454a6a':'#cfae78',40,340)],[1,tanah(n?'#4d5068':'#dbb981',584)
++jika('panji','<ellipse class="pd" cx="250" cy="730" rx="260" ry="120" fill="url(#cahaya)"/>'+panji(170,730,1)+panji(330,742,.85))
++jika('barisan',cahayaBaris(9,90,44,772))
++jika('tenda',[620,770,920].map((x,i)=>tenda(x,680+i%2*20,1.1)).join(''))
++jika('unta',[600,740,880].map(x=>onta(x,770,1.2,{jalan:1})).join('')+domba(700,800,.9)+domba(820,806,.9))
++jika('jalan',jejak(12,90,800,44,-7,n?'#34364c':'#a98755')+'<ellipse class="pd" cx="640" cy="706" rx="200" ry="90" fill="url(#cahaya)"/>'+cahayaBaris(10,500,32,700))
++jika('bukit',`<path d="M330 720Q370 580 440 556Q520 536 580 566Q650 600 690 720z" fill="${n?'#5d5d74':'#c49a68'}"/><path d="M580 566Q650 600 690 720H560Q590 640 580 566z" fill="${n?'#4b4c63':'#a97f52'}"/><ellipse class="pd" cx="500" cy="556" rx="170" ry="80" fill="url(#cahaya)"/>`+cahayaBaris(6,430,28,560))
++jika('kepung',ulang(7,i=>orang(90+i*36,740+(i*29%60),.95,BAJU[i%6])+busur(112+i*36,690+(i*29%60),.3))+ulang(7,i=>orang(720+i*36,740+(i*31%60),.95,BAJU[(i+2)%6],{balik:1})+busur(700+i*36,690+(i*31%60),.3)))
++jika('sumur','<ellipse cx="500" cy="726" rx="104" ry="30" fill="#8d7456"/><ellipse cx="500" cy="714" rx="84" ry="22" fill="#3c2f26"/>'+ulang(9,i=>{const a=i/9*6.28;return `<ellipse cx="${(500+Math.cos(a)*96).toFixed(0)}" cy="${(722+Math.sin(a)*27).toFixed(0)}" rx="21" ry="13" fill="${i%2?'#b99a70':'#a5865d'}"/>`}))
++jika('burung',ulang(7,i=>`<g class="tl"><path d="M${360+i*46} ${300+(i*37%90)}q-20 -18 -38 -4q20 0 38 14q18 -14 38 -14q-18 -14 -38 4z" fill="#4a3b30"/></g>`))
++jika('lebah','<ellipse class="pd" cx="500" cy="690" rx="260" ry="130" fill="url(#cahaya)"/>'+ulang(80,i=>{const a=antara(0,6.28),r=Math.sqrt(antara(0,1));return `<g class="kl" style="animation-delay:-${(i*.13%3).toFixed(2)}s"><g class="tl" style="animation-duration:${antara(.3,.8).toFixed(2)}s"><ellipse cx="${(500+Math.cos(a)*r*220).toFixed(0)}" cy="${(650+Math.sin(a)*r*110).toFixed(0)}" rx="7" ry="4" fill="${i%2?'#6b4310':'#a8690f'}"/></g></g>`}))
++jika('tiang','<ellipse class="pd" cx="500" cy="730" rx="230" ry="90" fill="url(#cahaya)"/><path d="M430 742H570L590 776H410z" fill="#a8432f"/><path d="M440 748H560L574 770H426z" fill="none" stroke="#efd39a" stroke-width="4"/>')
++jika('orangmakkah',ulang(8,i=>orang(690+i*34,690+(i*37%60),.9,BAJU[i%6],{tombak:i%3==0,balik:1})))
++jika('tenang','<ellipse class="pd" cx="500" cy="730" rx="300" ry="110" fill="url(#cahaya)"/>'+cahayaBaris(9,330,42,730))
++semak(12,-100,1100,800,890,n?'#4d6070':'#8f9a58')],[1.3,batuan(8,890,n?'#34364c':'#a5895c')]]});
+const tambahLapis=(f,isi)=>()=>{const a=f.L();a.splice(a.length,0,[1,isi()]);return a};
+const gerbangPintu=['#8b5a34','#a36c40','#7a4c2b'];
+const khandaq=n=>({l:n?['#0d1534','#454c74']:['#9cb9c4','#efe2c4'],L:()=>[[.08,n?bintang(110):matahari(740,170,36,'#fff3d0')+awan(250,140,1.4,'#ffffffb8')+awan(560,210,1,'#ffffff90')],[.35,gunung(545,n?'#303a62':'#a3957e',n?'#252d50':'#8a7c66',150,460)],[.8,`<path d="M-900 584L-500 500L-260 520L-60 392L70 430L190 372L300 452L420 584z" fill="${n?'#3c4061':'#8e7a62'}"/><path d="M190 372L300 452L420 584H210zM-60 392L70 430L60 584H-90z" fill="${n?'#2f3350':'#766450'}"/>`+bukit(576,n?'#434a66':'#c4ab7e',24,320)],[1,tanah(n?'#4a4e64':'#cdb081',586)
++`<path d="M486 586H556L760 1900H200z" fill="${n?'#2a2533':'#5f422b'}"/><path d="M486 586L200 1900H330L508 586z" fill="${n?'#4c4252':'#96704a'}"/><path d="M556 586L760 1900H640L540 586z" fill="${n?'#3a3242':'#7a573a'}"/>`
++ulang(7,i=>{const k=i/6,y=606+k*k*250,x=462-k*k*62,s=.35+k*1.05;return `<path d="M${(x-70*s).toFixed(0)} ${y.toFixed(0)}Q${(x-40*s).toFixed(0)} ${(y-46*s).toFixed(0)} ${x.toFixed(0)} ${(y-34*s).toFixed(0)}Q${(x+16*s).toFixed(0)} ${(y-14*s).toFixed(0)} ${(x+12*s).toFixed(0)} ${y.toFixed(0)}z" fill="${n?'#5d5568':'#a9835a'}"/>`})
++jika('gali','<ellipse class="pd" cx="480" cy="740" rx="260" ry="150" fill="url(#cahaya)"/>'+[[470,660,.7],[500,730,1],[470,810,1.3]].map(([x,y,s],i)=>`<g class="kl" style="animation-delay:-${i*.8}s">`+T(x,y,s,'<circle r="40" fill="url(#cahaya)"/><circle r="7" fill="#ffe9ae"/>')+'</g>').join('')+T(330,800,1.3,'<g class="tl" style="animation-duration:.9s"><path d="M0 0L52 -92" stroke="#6b4a2c" stroke-width="9" stroke-linecap="round"/><path d="M14 -104Q56 -112 92 -72Q52 -92 14 -104z" fill="#7f8a8f"/></g>')+T(200,810,1.3,'<path d="M-40 0L-50 -40H50L40 0z" fill="#a8763f"/><path d="M-48 -30H48M-44 -15H44" stroke="#7d5228" stroke-width="4"/><path d="M-46 -40Q0 -82 46 -40z" fill="#7a5638"/>')+debu(6,400,560,700,'#e2c79a'))
++jika('batu','<path d="M424 790L440 704L500 676L566 700L590 790z" fill="#8a8580"/><path d="M500 676L566 700L590 790H520z" fill="#6c6863"/><path class="kl" d="M500 684L488 724L514 752L500 788" stroke="#fff3c4" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse class="pd" cx="500" cy="700" rx="240" ry="150" fill="url(#cahaya)"/>'+ulang(8,i=>{const a=3.5+i*.32;return `<path class="kl" style="animation-delay:-${i*.3}s;animation-duration:.8s" d="M${(500+Math.cos(a)*70).toFixed(0)} ${(690+Math.sin(a)*70).toFixed(0)}L${(500+Math.cos(a)*120).toFixed(0)} ${(690+Math.sin(a)*120).toFixed(0)}" stroke="#ffe08a" stroke-width="6" stroke-linecap="round"/>`}))
++jika('panji','<ellipse class="pd" cx="230" cy="720" rx="230" ry="120" fill="url(#cahaya)"/>'+panji(120,730,1)+panji(270,740,.85))
++jika('barisan',cahayaBaris(7,60,46,780))
++jika('musuh',ulang(3,k=>ulang(8,i=>orang(640+k*18+i*46,640+k*48,.76+k*.13,BAJU[(i*5+k)%6],{tombak:i%2==0,helm:i%3!=1,perisai:i%3==0,balik:1}))))
++jika('kemahmusuh',[660,790,920].map((x,i)=>tenda(x,650+i%2*16,.9)).join('')+[720,860].map(x=>apiUnggun(x,700,.6)).join(''))
++jika('kudamusuh',[760,920].map(x=>`<g transform="translate(${x*2} 0) scale(-1 1)">`+kuda(x,830,1.3)+'</g>').join(''))
++jika('lompat',`<g transform="translate(700 0) scale(-1 1)">`+T(180,690,1.25,'<g transform="rotate(-12)">'+kuda(0,0,1,{jalan:1})+'</g>')+'</g>'+debu(9,560,900,760,'#eed7a8'))
++jika('panah',ulang(12,i=>`<g class="kl" style="animation-delay:-${i*.27}s;animation-duration:.9s"><path d="M${330+i*30} ${470+(i*53%130)}l54 -14" stroke="#6b4a2c" stroke-width="4" stroke-linecap="round"/><path d="M${384+i*30} ${456+(i*53%130)}l16 -4l-12 11z" fill="#dfe4e6"/></g>`))
++jika('senja','<path d="M-1800 -1200H2800V1800H-1800z" fill="#8a3a22" opacity=".28"/>')
++jika('roboh',[[650,680,-24],[800,664,20],[930,700,-30]].map(([x,y,r])=>`<g transform="rotate(${r} ${x} ${y})"><g class="tl" style="animation-duration:.6s">`+tenda(x,y,1)+'</g></g>').join('')+[[640,780],[750,800],[880,776]].map(([x,y],i)=>`<g transform="rotate(${[84,-96,78][i]} ${x} ${y})">`+tempayan(x,y,.9,'#4a3f44')+'</g>').join('')+ulang(26,i=>`<path class="kl" style="animation-delay:-${(i*.21%2).toFixed(2)}s;animation-duration:${(.5+i%4*.15).toFixed(2)}s" d="M${antara(420,1100).toFixed(0)} ${antara(360,820).toFixed(0)}q60 -16 130 -4" stroke="#d9cdb8" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/>`)+debu(12,520,1040,740,'#a99c94'))
++jika('sisa',[[640,700],[760,730],[900,696]].map(([x,y])=>`<path d="M${x-26} ${y}L${x+20} ${y-10}M${x+26} ${y}L${x-20} ${y-10}" stroke="#4a3a30" stroke-width="8" stroke-linecap="round"/><ellipse cx="${x}" cy="${y+3}" rx="36" ry="8" fill="#00000030"/>`).join('')+jejak(12,620,800,34,-9,'#9a7c50'))
++semak(8,-100,330,830,900,n?'#4d6070':'#8f9a58')],[1.3,batuan(6,900,n?'#34364c':'#a5895c')]]});
+const pintuUnta=(x,y,s,c)=>T(x,y,s,ontaK+`<path d="M-24 -78Q0 -92 20 -76L24 -46Q0 -38 -26 -46z" fill="${c}"/><g transform="rotate(-8 0 -84)"><path d="M-34 -124H26V-78H-34z" fill="#8b5a34"/><path d="M-19 -124V-78M-4 -124V-78M11 -124V-78" stroke="#5f3b20" stroke-width="3"/><path d="M-44 -78H42" stroke="#6b4327" stroke-width="8" stroke-linecap="round"/></g>`);
+Object.assign(ADEGAN,{
+nejd:nejd(0),nejdmalam:nejd(1),khandaq:khandaq(0),khandaqmalam:khandaq(1),
+pengusiran:{l:benteng(0).l,L:tambahLapis(benteng(0),()=>debu(8,60,960,800,'#f3dfb3')+[130,310,490,670,850].map((x,i)=>pintuUnta(x,800+i%2*14,1.35,BAJU[i])).join(''))},
+dindingbatu:{l:['#8cc3cf','#fdeec8'],L:()=>[[.1,matahari(240,160,42,'#fff6d6')+awan(700,140,1.2,'#ffffffb0')],[.7,kurmaBanyak(8,-300,340,560,580,1.1)],[1,tanah('#cfba83',584)+'<path d="M420 720V330H1800V720z" fill="#c49a6d"/><path d="M420 330V720H396V346z" fill="#9d754d"/>'+ulang(8,i=>`<path d="M420 ${380+i*44}H1800" stroke="#00000016" stroke-width="4"/>`)+ulang(14,i=>`<path d="M${520+i*96} 330v-34h54v34z" fill="#c49a6d"/>`)+'<path d="M620 720V600Q670 550 720 600V720z" fill="#4c301e"/><path d="M800 450h44v60h-44z" fill="#4c301e"/>'+T(466,330,1.3,'<ellipse cy="-14" rx="50" ry="16" fill="#77716b"/><path d="M-50 -30V-14Q0 8 50 -14V-30z" fill="#77716b"/><ellipse cy="-30" rx="50" ry="16" fill="#97918a"/><ellipse cy="-30" rx="10" ry="4" fill="#3f3a36"/>')+jika('nur','<ellipse class="pd" cx="330" cy="730" rx="220" ry="120" fill="url(#cahaya)"/>'+cahayaBaris(4,300,38,740))+jika('pergi',jejak(9,330,760,-44,10,'#a08a58'))+semak(12,-100,1100,810,890,'#7f9950')]]},
+tiangmasjid:ruang(1,[180,340,660,820].map(x=>batangKurma(x,700,620)).join('')+T(500,720,1,'<ellipse class="pd" cy="-180" rx="260" ry="300" fill="url(#cahaya)"/>')+'<g transform="translate(500 0) scale(1.7 1) translate(-500 0)">'+batangKurma(500,720,640)+'</g>'+[0,1,2,3].map(i=>`<path d="M474 ${520+i*13}Q500 ${532+i*13} 526 ${520+i*13}" stroke="#e2c38c" stroke-width="8" fill="none" stroke-linecap="round"/>`).join('')+'<path d="M524 562Q566 600 556 660T590 716" stroke="#e2c38c" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M400 724H640L660 756H380z" fill="#8a9a4e" opacity=".7"/>'+pelita(250,690,.9)),
+periukjabir:ruang(0,T(420,720,1.5,'<ellipse cy="6" rx="86" ry="14" fill="#00000030"/>')+apiUnggun(420,724,1.7)+T(420,690,1.5,'<path d="M-62 -70Q-70 -4 0 0Q70 -4 62 -70z" fill="#4a3f3a"/><ellipse cy="-70" rx="62" ry="14" fill="#8f5a34"/><path d="M-72 -72H72" stroke="#2f2724" stroke-width="7" stroke-linecap="round"/>')+[380,420,460].map((x,i)=>`<path class="kl" style="animation-delay:-${i*.7}s" d="M${x} 560q-18 -30 0 -56t0 -56" stroke="#fff6e0" stroke-width="9" fill="none" stroke-linecap="round" opacity=".7"/>`).join('')+T(690,724,1.5,'<ellipse rx="100" ry="22" fill="#8a5632"/><ellipse cy="-6" rx="92" ry="19" fill="#b9793f"/>'+[[-40,-16],[30,-18],[-6,-28],[44,-34],[-30,-40]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="42" ry="13" fill="#efd3a0"/><ellipse cx="${x}" cy="${y-3}" rx="30" ry="8" fill="#e0b97c"/>`).join(''))),
+petaAhzab:{l:['#2d6f80','#2d6f80'],L:()=>petaDasar('<g fill="none" stroke-linecap="round" stroke="#a63d25" stroke-width="9"><path class="rt" pathLength="1" d="M718 1166Q670 1060 698 940"/><path class="rt" pathLength="1" d="M1000 800Q860 830 718 904"/></g>'+petaTitik([[718,1166,'Makkah'],[702,923,'Madinah'],[680,825,'Khaibar',1],[1000,800,'Ghathafan']]))},
+petaDumah:{l:['#2d6f80','#2d6f80'],L:()=>petaDasar('<path class="rt" pathLength="1" d="M702 923Q760 700 722 510" stroke="#fffdf0" stroke-width="9" fill="none" stroke-linecap="round"/>'+petaTitik([[702,923,'Madinah'],[722,498,'Dumatul Jandal']]))},
+petaJanji:{l:['#2d6f80','#2d6f80'],L:()=>petaDasar('<g fill="none" stroke="#fffdf0" stroke-width="7" stroke-linecap="round" stroke-dasharray="3 16"><path class="kl" d="M702 923L462 203"/><path class="kl" d="M702 923L1064 236"/><path class="kl" d="M702 923L1039 1652"/></g><g font-size="60">'+petaTitik([[702,923,'Madinah'],[462,203,'Syam'],[1064,236,'Madain'],[1039,1652,'Sana‘a']])+'</g>')},
+petaParit:{l:['#e2c08c','#d3ab72'],L:()=>[[1,'<path d="M-1800 -1200H2800V1800H-1800z" fill="#dcb983"/>'+'<path d="M-1800 -1200H2800V170L1000 190L780 170L620 230L460 180L300 220L-1800 200z" fill="#b0705a"/><path d="M60 430Q150 560 120 760Q90 900 -40 980L-600 900V500zM940 470Q850 600 880 760Q900 900 1040 980L1600 900V480z" fill="#8f7a68"/>'
++kurmaBanyak(9,300,720,690,860,.55)+ulang(12,i=>rumah(330+(i%6)*62,722+Math.floor(i/6)*76,46,40,'#e6c899','#b98f62'))
++'<path d="M300 610L350 520L390 556L440 500L500 610z" fill="#8a6f55"/><path d="M440 500L500 610H420z" fill="#705841"/>'
++'<path d="M130 520Q300 400 500 430T870 500" stroke="#5f422b" stroke-width="30" fill="none" stroke-linecap="round"/><path d="M130 516Q300 396 500 426T870 496" stroke="#8d6845" stroke-width="10" fill="none" stroke-linecap="round"/>'
++'<ellipse class="pd" cx="480" cy="500" rx="260" ry="80" fill="url(#cahaya)"/>'+cahayaBaris(9,320,40,476)
++ulang(2,k=>ulang(6,i=>`<path d="M${160+i*38} ${318+k*32}l13 24h-26z" fill="#8c2f27"/>`))+ulang(2,k=>ulang(7,i=>`<path d="M${600+i*38} ${318+k*32}l13 24h-26z" fill="#8c2f27"/>`))
++'<path d="M690 960V890H714V874H734V890H756V874H776V890H800V960z" fill="#a5784f"/>'
++jika('bahaya','<path class="kl" d="M690 880L600 800M600 836V800H638" stroke="#8c2f27" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
++'<g font-size="28" font-weight="700" fill="#143339" text-anchor="middle"><text x="500" y="150" fill="#fffdf0">Gunung Uhud</text><text x="255" y="300">Quraisy</text><text x="714" y="300">Ghathafan</text><text x="500" y="408">Parit</text><text x="400" y="644">Gunung Sal‘</text><text x="484" y="884">Madinah</text><text x="745" y="996">Bani Quraizhah</text></g>']]}
 });
 
 </script><script>const BAB=[]</script><script>
@@ -1480,6 +1571,65 @@ BAB.push({j:'Sesudah Uhud',r:'hlm. 249–260',L:[
 {a:'yatsrib',c:[[500,430,1150],[500,660,560]],d:9,h:254,w:'yatsrib',k:'cahaya',j:'“Bagaimana Rasulullah?”',t:'Seorang perempuan Bani Dinar diberi tahu bahwa suami, saudara, dan ayahnya gugur. Ia bertanya, “Bagaimana Rasulullah ﷺ?” Setelah melihat beliau selamat, ia berkata, “Setiap musibah selain engkau terasa ringan.”'},
 {a:'uhudsenja',c:[[500,460,1050],[470,700,600]],d:11,h:257,w:'gurun',k:'kemah',y:['3:173'],j:'Hamra’ul Asad',t:'Esok harinya Nabi ﷺ mengajak semua yang ikut Uhud mengejar Quraisy, walaupun mereka terluka. Mereka berkemah di Hamra’ul Asad. Quraisy sempat ingin kembali menyerang, tetapi menjadi takut dan pulang ke Makkah.'},
 {a:'uhud',c:[[500,440,1100],[420,620,760]],d:11,h:260,w:'uhud',k:'panji',y:['3:179'],j:'Apa hikmah Uhud?',t:'Para ulama menyebut beberapa hikmah: akibat buruk melanggar perintah, terbukanya siapa yang munafik, terhapusnya rasa sombong, dan tingginya derajat para syuhada. Para rasul diuji lebih dulu, lalu kemenangan akhir menjadi milik mereka.',n:'Dinukil dari Fathul Bari karya Ibnu Hajar.'}
+]});
+
+</script><script>
+BAB.push({j:'Utusan yang Dikhianati',r:'hlm. 261–265',L:[
+{a:'jagamalam',c:[[500,440,1100],[740,640,560]],d:9,h:261,w:'yatsribmalam',j:'Bahaya dari segala arah',t:'Sesudah Uhud, banyak pihak mulai berani kepada kaum muslimin. Madinah terancam dari dalam dan dari luar. Nabi ﷺ menghadapinya dengan bijak sampai kewibawaan kaum muslimin pulih kembali.'},
+{a:'nejd',c:[[500,460,1100],[700,660,620]],d:9,h:261,w:'ternak',k:'panji unta',j:'Pasukan Abu Salamah',t:'Bani Asad bersiap menyerang Madinah. Nabi ﷺ mengirim Abu Salamah dengan 150 orang, dan mereka datang lebih dulu. Musuh bubar tanpa perang. Sepulangnya, luka Abu Salamah dari Uhud kambuh, dan ia wafat.'},
+{a:'nejd',c:[[500,460,1050],[620,660,620]],d:9,h:262,w:'terikreda',k:'jalan',j:'Mereka meminta guru',t:'Bulan Safar tahun 4 Hijriah, orang dari ‘Adhal dan Qarah meminta guru agama. Nabi ﷺ mengutus sepuluh sahabat yang dipimpin ‘Ashim bin Tsabit untuk mengajarkan Islam dan Al-Qur’an.',n:'Jumlah dan pemimpinnya menurut al-Bukhari. Ibnu Ishaq menyebut enam orang.'},
+{a:'nejd',c:[[500,620,560],[500,480,1050]],d:11,h:262,w:'seruan',k:'bukit kepung',s:[[4,'sorak']],j:'Dikepung di ar-Raji‘',t:'Di ar-Raji‘ mereka dikhianati. Hampir seratus pemanah mengepung. ‘Ashim menolak menyerah, dan tujuh orang gugur. Tiga orang turun karena dijanjikan aman, tetapi langsung diikat. Seorang melawan lalu dibunuh. Khubaib dan Zaid dijual di Makkah.'},
+{a:'nejd',c:[[500,470,1050],[500,700,520]],d:10,h:263,w:'badardoa',k:'tiang orangmakkah',j:'Dua rakaat Khubaib',t:'Sebelum dibunuh di Tan‘im, Khubaib meminta waktu untuk shalat dua rakaat. Ia berkata, “Kalau bukan karena kalian akan mengira aku takut, pasti kutambah.” Dialah yang memulai kebiasaan shalat dua rakaat sebelum dihukum mati.',n:'Diriwayatkan al-Bukhari.'},
+{a:'nejd',c:[[500,700,560],[500,460,1050]],d:9,h:263,w:'badardoa',k:'tiang orangmakkah',s:[[1,'redam']],j:'“Demi Allah, aku tidak rela”',t:'Abu Sufyan bertanya, “Senangkah kamu kalau Muhammad di tempatmu dan kamu bersama keluargamu?” Khubaib menjawab, “Demi Allah, aku tidak rela beliau tertusuk satu duri pun, sedangkan aku duduk bersama keluargaku.”'},
+{a:'nejd',c:[[500,480,1050],[500,660,600]],d:9,h:263,w:'lebah',k:'lebah',j:'Dijaga kawanan lebah',t:'‘Ashim pernah berjanji kepada Allah agar tidak disentuh orang musyrik. Ketika Quraisy mengirim orang untuk mengambil bagian tubuhnya, Allah mengirim kawanan lebah seperti awan. Mereka tidak bisa mendekat.',n:'Lebah di sini adalah tabuhan, sejenis lebah besar.'},
+{a:'nejdmalam',c:[[500,440,1100],[500,700,600]],d:10,h:264,w:'kepung',k:'tenang',j:'Tujuh puluh ahli Al-Qur’an',t:'Abu Bara’ meminta pengajar untuk penduduk Najd dan menjamin keamanan mereka. Nabi ﷺ mengutus tujuh puluh sahabat pilihan. Siang hari mereka mencari kayu untuk memberi makan orang miskin. Malamnya mereka belajar Al-Qur’an dan shalat.'},
+{a:'nejd',c:[[500,680,520],[500,460,1050]],d:10,h:264,w:'uhud',k:'sumur burung',j:'Tragedi Bi’r Ma‘unah',t:'Haram bin Milhan membawa surat Nabi ﷺ, tetapi ditusuk dari belakang. Ia berseru, “Allahu akbar! Aku menang, demi Tuhan Ka‘bah.” Beberapa suku lalu mengepung para sahabat. Hampir semuanya gugur.',n:'Ka‘b bin Zaid terluka tetapi selamat, sampai gugur di Perang Khandaq.'},
+{a:'masjidnabawi',c:[[500,440,1150],[500,640,640]],d:9,h:265,w:'badardoa',k:'jadi',j:'Doa selama tiga puluh subuh',t:'Kabar dua tragedi itu datang berdekatan. Nabi ﷺ sangat sedih. Selama tiga puluh hari, dalam shalat Subuh, beliau berdoa agar Allah membalas suku-suku yang berkhianat.',n:'Diriwayatkan al-Bukhari.'}
+]});
+
+</script><script>
+BAB.push({j:'Bani Nadhir dan Sesudahnya',r:'hlm. 264–271',L:[
+{a:'nejd',c:[[500,460,1050],[620,680,620]],d:9,h:264,w:'terikreda',k:'jalan',j:'Diyat dua orang',t:'‘Amr bin Umayyah selamat dari Bi’r Ma‘unah. Di jalan ia membunuh dua orang, tanpa tahu bahwa mereka punya perjanjian aman dengan Nabi ﷺ. Nabi ﷺ berkata bahwa beliau akan membayar diyat keduanya.',n:'Diyat adalah ganti rugi untuk keluarga orang yang terbunuh.'},
+{a:'dindingbatu',c:[[380,640,560],[480,420,900]],d:11,h:266,w:'bisik',k:'nur pergi',j:'Rencana dari atas tembok',t:'Nabi ﷺ datang ke Bani Nadhir meminta bantuan diyat, sesuai perjanjian. Beliau duduk di dekat tembok. Diam-diam mereka berencana menjatuhkan batu gilingan dari atas. Jibril memberi tahu, dan beliau segera pergi.'},
+{a:'benteng',c:[[500,460,1050],[500,600,600]],d:11,h:266,w:'yatsrib',y:['59:11'],j:'Janji kaum munafik',t:'Karena berkhianat, Bani Nadhir diberi waktu sepuluh hari untuk pergi. Mereka sudah bersiap. Tetapi ‘Abdullah bin Ubay menyuruh mereka bertahan dan menjanjikan bantuan dua ribu orang.'},
+{a:'benteng',c:[[500,600,620],[500,470,1100]],d:10,h:267,w:'pengepungan',k:'kepung',y:['59:5'],j:'Pengepungan enam malam',t:'Kaum muslimin mengepung benteng mereka enam malam. Sebagian pohon kurma yang melindungi benteng ditebang dan dibakar. Bantuan yang dijanjikan tidak pernah datang. Bani Nadhir takut lalu menyerah.',n:'Ada juga riwayat yang menyebut lima belas malam.'},
+{a:'pengusiran',c:[[300,680,620],[560,520,1050]],d:10,h:267,w:'iringan',j:'Enam ratus unta',t:'Mereka boleh pergi bersama keluarga dan membawa apa saja yang bisa diangkut unta, kecuali senjata. Mereka membongkar rumah sendiri untuk membawa pintunya. Enam ratus unta berangkat, kebanyakan ke Khaibar, sebagian ke Syam.'},
+{a:'yatsrib',c:[[500,430,1150],[500,660,600]],d:10,h:267,w:'yatsrib',k:'cahaya',j:'Turunnya Surah al-Hasyr',t:'Tanah Bani Nadhir dibagikan kepada Muhajirin dan dua orang Anshar yang miskin. Tentang peristiwa ini turun Surah al-Hasyr. Ibnu ‘Abbas menyebutnya Surah an-Nadhir.'},
+{a:'badar',c:[[500,460,1100],[300,660,620]],d:10,h:269,w:'uhud',k:'sumur panji barisan',j:'Badar yang kedua',t:'Seusai Uhud, Abu Sufyan menantang bertemu lagi di Badar tahun berikutnya. Nabi ﷺ datang dengan 1.500 orang dan menunggu delapan hari. Abu Sufyan berangkat dengan dua ribu orang, tetapi takut dan pulang di tengah jalan.'},
+{a:'petaDumah',c:[[712,720,900],[720,560,560]],d:9,h:270,w:'gurun',j:'Dumatul Jandal',t:'Terdengar kabar perampok di Dumatul Jandal, dekat Syam, akan menyerang Madinah. Nabi ﷺ berangkat dengan seribu orang. Mereka berjalan malam dan bersembunyi di siang hari. Musuh lari, dan jalan menjadi aman.'}
+]});
+
+</script><script>
+BAB.push({j:'Perang Khandaq',r:'hlm. 272–282',L:[
+{a:'petaAhzab',c:[[820,960,900],[740,930,560]],d:10,h:272,w:'gurun',j:'Sepuluh ribu orang bersatu',t:'Dua puluh pemimpin Bani Nadhir di Khaibar mengajak Quraisy, Ghathafan, dan suku lain menyerang Madinah bersama. Terkumpul sepuluh ribu orang, mungkin lebih banyak daripada seluruh penduduk Madinah.'},
+{a:'khandaq',c:[[400,480,1100],[470,680,620]],d:9,h:273,w:'rapat',j:'Usul Salman al-Farisi',t:'Nabi ﷺ bermusyawarah. Salman al-Farisi berkata, “Di Persia, kalau dikepung, kami menggali parit.” Orang Arab belum mengenal cara itu. Usulnya diterima, dan parit digali di sisi utara Madinah.',p:['Islam mau mengambil pengalaman baik dari bangsa lain, selama berguna dan tidak bertentangan dengan syariat.',120]},
+{a:'khandaq',c:[[440,700,560],[440,480,1050]],d:11,h:273,w:'parit',k:'gali',j:'Nabi ﷺ ikut mengangkat tanah',t:'Setiap sepuluh orang menggali empat puluh hasta. Pagi itu dingin dan mereka lapar. Nabi ﷺ ikut mengangkat tanah sampai badannya tertutup debu, sambil melantunkan syair, “Ya Allah, tanpa Engkau kami tidak mendapat petunjuk.”',n:'Diriwayatkan al-Bukhari.'},
+{a:'khandaq',c:[[400,480,1000],[320,760,520]],d:9,h:274,w:'parit',k:'gali',j:'Batu di perut',t:'Para sahabat mengadu lapar dan memperlihatkan perut yang diganjal satu batu. Nabi ﷺ memperlihatkan perut beliau, yang ternyata diganjal dua batu.',n:'Diriwayatkan at-Tirmidzi.'},
+{a:'periukjabir',c:[[540,560,900],[520,640,560]],d:10,h:274,w:'jamuan',j:'Makanan Jabir cukup untuk seribu',t:'Jabir memasak seekor hewan ternak dan satu sha‘ gandum, lalu mengundang Nabi ﷺ bersama beberapa orang. Nabi ﷺ datang membawa seribu orang. Semuanya kenyang, tetapi daging dan adonannya tetap seperti semula.',n:'Diriwayatkan al-Bukhari. Satu sha‘ sekitar empat cakupan dua telapak tangan.'},
+{a:'khandaq',c:[[500,720,440],[480,560,900]],d:10,h:275,w:'parit',k:'batu',s:[[2,'batu'],[4.6,'batu'],[7.2,'batu']],j:'Batu yang tidak bisa dipecah',t:'Ada batu keras yang tidak mempan cangkul. Nabi ﷺ turun, sedangkan perut beliau diganjal batu karena tiga hari tidak makan. Beliau mengucap bismillah dan memukul tiga kali, dan batu itu hancur.'},
+{a:'petaJanji',c:[[760,880,1900],[760,780,1650]],d:10,h:275,w:'langit',j:'Kabar gembira',t:'Pada setiap pukulan beliau bertakbir dan memberi kabar gembira: kunci negeri Syam, Persia, dan Yaman akan diberikan. Beliau berkata melihat istana dan gerbangnya dari tempat itu.',n:'Diriwayatkan an-Nasa’i dan Ahmad.'},
+{a:'khandaq',c:[[700,660,600],[540,480,1100]],d:11,h:275,w:'pasukandatang',k:'panji barisan musuh',y:['33:22'],j:'Musuh datang',t:'Pasukan gabungan datang dari dua arah. Orang munafik ketakutan. Tetapi orang beriman berkata, “Inilah yang dijanjikan Allah dan Rasul-Nya,” dan iman mereka bertambah.'},
+{a:'petaParit',c:[[500,560,1050],[500,460,760]],d:10,h:276,w:'gurun',j:'Terhalang parit',t:'Tiga ribu muslim berjaga dengan Gunung Sal‘ di belakang mereka. Musuh kaget melihat parit. Mereka hanya bisa mengepung dan berputar-putar mencari celah, sedangkan panah kaum muslimin menahan mereka.',n:'Gambar ini hanya menunjukkan arah, bukan ukuran sebenarnya.'},
+{a:'khandaq',c:[[560,640,620],[520,480,1050]],d:10,h:276,w:'derap',k:'panji barisan lompat',s:[[2,'ringkik']],j:'Melompati parit',t:'Beberapa penunggang kuda Quraisy menemukan bagian yang sempit lalu melompat. ‘Amr bin ‘Abd Wudd, jagoan mereka, menantang duel. Ali bin Abi Thalib maju dan mengalahkannya. Yang lain lari menyeberang kembali.'},
+{a:'khandaq',c:[[400,480,1050],[300,680,620]],d:10,h:276,w:'pengepungan',k:'senja panji barisan panah',j:'Ashar yang terlewat',t:'Serangan berlangsung berhari-hari. Suatu hari Nabi ﷺ dan para sahabat tidak sempat shalat Ashar sampai matahari terbenam. Beliau sangat sedih. Mereka lalu berwudhu, shalat Ashar, kemudian Maghrib.',n:'Diriwayatkan al-Bukhari dan Muslim.'},
+{a:'bentengmalam',c:[[500,470,1050],[500,620,560]],d:11,h:278,w:'bisik',s:[[1.5,'ketuk']],j:'Pintu Ka‘b bin Asad',t:'Pemimpin Bani Nadhir, Huyay, membujuk Bani Quraizhah melanggar perjanjian. Pemimpin mereka, Ka‘b, awalnya menolak, “Aku hanya melihat kejujuran dan kesetiaan dari Muhammad.” Tetapi ia terus dibujuk sampai akhirnya setuju.'},
+{a:'petaParit',c:[[520,600,1050],[640,800,640]],d:11,h:279,w:'badardoa',k:'bahaya',y:['33:10','33:11'],j:'Saat yang paling berat',t:'Sekarang ancaman datang juga dari belakang, dekat dengan tempat perempuan dan anak-anak. Orang munafik minta izin pulang. Inilah ujian yang sangat berat bagi orang beriman.'},
+{a:'khandaqmalam',c:[[400,480,1050],[240,680,620]],d:10,h:280,w:'yatsribmalam',k:'panji barisan',j:'Jawaban dua Sa‘d',t:'Untuk memecah musuh, Nabi ﷺ berpikir memberi Ghathafan sepertiga kurma Madinah. Dua Sa‘d, pemimpin Anshar, bertanya apakah itu perintah Allah. Ternyata bukan. Mereka memilih tetap bertahan, dan Nabi ﷺ setuju.'},
+{a:'khandaqmalam',c:[[700,640,640],[560,480,1050]],d:11,h:280,w:'kafilahmalam',k:'kemahmusuh',j:'Siasat Nu‘aim',t:'Nu‘aim bin Mas‘ud dari Ghathafan masuk Islam diam-diam. Nabi ﷺ memintanya memecah barisan musuh. Ia mendatangi Bani Quraizhah, Quraisy, dan Ghathafan satu per satu, sampai mereka tidak saling percaya.',p:['Siasat dalam perang boleh, kalau bisa mengurangi pertumpahan darah. Yang tidak boleh adalah khianat.',120]},
+{a:'khandaqmalam',c:[[560,480,1050],[780,700,600]],d:12,h:281,w:'badaimalam',k:'roboh',s:[[2,'tumpah'],[4,'peti'],[6.5,'patah']],y:['33:9'],j:'Angin di malam yang dingin',t:'Nabi ﷺ berdoa agar Allah mengalahkan pasukan gabungan. Allah mengirim angin kencang yang merobohkan kemah dan membalikkan periuk mereka, serta malaikat yang menanamkan rasa takut di hati mereka.',n:'Doa ini diriwayatkan al-Bukhari.'},
+{a:'khandaq',c:[[760,680,600],[540,480,1100]],d:11,h:281,w:'badartenang',k:'panji barisan sisa',j:'Pagi yang sepi',t:'Malam itu Hudzaifah bin al-Yaman diutus melihat keadaan musuh. Ia pulang membawa kabar bahwa mereka bersiap pergi. Paginya tempat itu kosong. Pengepungan sekitar sebulan pun selesai.'},
+{a:'khandaq',c:[[260,680,560],[460,480,1100]],d:9,h:282,w:'uhud',k:'panji barisan',j:'“Sekarang kita yang mendatangi”',t:'Tidak banyak korban, tetapi hasilnya sangat menentukan. Nabi ﷺ bersabda, “Sekarang kita yang menyerang mereka, dan mereka tidak lagi menyerang kita. Kitalah yang mendatangi mereka.”',n:'Diriwayatkan al-Bukhari.'}
+]});
+
+</script><script>
+BAB.push({j:'Bani Quraizhah',r:'hlm. 283–287',L:[
+{a:'zirah',c:[[500,520,950],[420,600,560]],d:9,h:283,w:'zirah',k:'pedang',j:'Jangan letakkan senjata dulu',t:'Hari itu juga, sepulang dari Khandaq, Jibril datang waktu Zhuhur. Ia berkata bahwa para malaikat belum meletakkan senjata. Nabi ﷺ diperintahkan pergi ke Bani Quraizhah yang telah berkhianat.'},
+{a:'yatsrib',c:[[500,430,1150],[500,660,600]],d:11,h:283,w:'seruan',k:'cahaya',j:'Dua cara shalat Ashar',t:'Nabi ﷺ berpesan agar shalat Ashar di tempat Bani Quraizhah. Waktu Ashar tiba di jalan. Sebagian shalat di jalan, karena maksud beliau adalah cepat berangkat. Sebagian menunggu sampai tujuan. Beliau tidak menyalahkan keduanya.'},
+{a:'benteng',c:[[500,620,620],[500,460,1100]],d:10,h:283,w:'pengepungan',k:'kepung',j:'Pengepungan dua puluh lima malam',t:'Tiga ribu orang mengepung benteng. Ka‘b bin Asad mengajak kaumnya masuk Islam, “Sudah jelas bagi kalian bahwa ia nabi yang diutus.” Mereka menolak, juga menolak usul yang lain. Hati mereka semakin takut.',n:'Lama pengepungan disebut di hlm. 287.'},
+{a:'tiangmasjid',c:[[500,460,900],[510,580,480]],d:11,h:284,w:'arqam',j:'Abu Lubabah di tiang masjid',t:'Abu Lubabah membocorkan hukuman mereka dengan isyarat tangan. Ia sadar telah berkhianat, lalu mengikat dirinya di tiang masjid. Enam malam kemudian tobatnya diterima. Nabi ﷺ sendiri yang melepaskannya sebelum shalat Subuh.',n:'Akhir kisahnya di hlm. 287.'},
+{a:'benteng',c:[[500,460,1050],[340,720,620]],d:10,h:284,w:'rapat',k:'kepung',j:'Sa‘d bin Mu‘adz menjadi hakim',t:'Bani Quraizhah menyerah. Suku Aus, sekutu lama mereka, meminta keringanan. Nabi ﷺ bertanya, “Maukah kalian kalau yang memutuskan orang dari kalian sendiri?” Mereka setuju, dan Sa‘d bin Mu‘adz dipilih.'},
+{a:'benteng',c:[[500,600,620],[500,450,1150]],d:11,h:285,w:'badardoa',j:'Keputusan Sa‘d',t:'Mereka berkhianat saat Madinah terkepung dan menyimpan ribuan senjata. Sa‘d memutuskan para lelaki dihukum mati, keluarga mereka ditawan, dan hartanya dibagi. Nabi ﷺ berkata bahwa itu sesuai hukum Allah.',n:'Yang masuk Islam sebelum menyerah selamat, begitu juga ‘Amr, yang menolak ikut berkhianat (hlm. 286).'},
+{a:'masjidnabawi',c:[[500,640,640],[500,420,1150]],d:10,h:287,w:'badardoa',k:'jadi',j:'Wafatnya Sa‘d bin Mu‘adz',t:'Sa‘d terluka oleh panah di Khandaq dan dirawat di kemah dalam masjid. Sesudah urusan itu selesai, lukanya terbuka lagi dan ia wafat. Nabi ﷺ bersabda bahwa ‘Arsy Allah berguncang karena wafatnya Sa‘d.',n:'Diriwayatkan al-Bukhari dan Muslim.'}
 ]});
 
 </script><script>const TR={en:[],ar:[]}</script><script>
@@ -2393,6 +2543,112 @@ TR.en.push(
 ['What was the wisdom of Uhud?','Scholars mention several: the bad result of disobeying an order, the exposure of the hypocrites, the breaking of pride, and the high rank of the martyrs. Messengers are tested first, and the final victory is theirs.','Quoted from Fath al-Bari by Ibn Hajar.']
 ]}
 );
+TR.ar.push(
+{j:'بعوث غُدر بها',L:[
+['الخطر من كل جانب','بعد أحد تجرأ كثيرون على المسلمين، وأحاطت الأخطار بالمدينة من الداخل والخارج. فواجهها النبي ﷺ بحكمة حتى عادت للمسلمين هيبتهم.'],
+['سرية أبي سلمة','تهيأ بنو أسد للإغارة على المدينة. فأرسل النبي ﷺ أبا سلمة في مئة وخمسين رجلا فسبقوهم، وتفرق العدو دون قتال. ولما عاد انتقض عليه جرح أصابه في أحد فمات.'],
+['طلبوا معلمين','في صفر سنة ٤ هـ جاء قوم من عضل والقارة يطلبون من يعلمهم الدين. فبعث النبي ﷺ عشرة من أصحابه أميرهم عاصم بن ثابت، ليعلموهم الإسلام والقرآن.','العدد والأمير من رواية البخاري. وعند ابن إسحاق أنهم ستة.'],
+['الحصار في الرجيع','غُدر بهم عند الرجيع، وأحاط بهم نحو مئة رام. أبى عاصم أن ينزل، فقُتل سبعة. ونزل ثلاثة بعدما أُعطوا العهد، فربطوهم. فقاوم أحدهم فقُتل، وبيع خبيب وزيد بمكة.'],
+['ركعتا خبيب','قبل أن يُقتل خبيب بالتنعيم طلب أن يصلي ركعتين. وقال إنه لولا أن يظنوا به الجزع لزاد. وهو أول من سن الركعتين عند القتل.','رواه البخاري.'],
+['«لا والله ما يسرني»','سأله أبو سفيان: أيسرك أن محمدا مكانك وأنك في أهلك؟ فأقسم خبيب أنه لا يرضى أن تصيب النبي ﷺ شوكة تؤذيه وهو جالس في أهله.'],
+['حماية من الدبر','كان عاصم قد عاهد الله ألا يمسه مشرك. فلما أرسلت قريش من يأخذ شيئا من جسده بعث الله عليه مثل السحابة من الدبر، فلم يقدروا على الاقتراب منه.','الدبر هي الزنابير.'],
+['سبعون من القراء','طلب أبو براء من يدعو أهل نجد، وقال إنهم في جواره. فبعث النبي ﷺ سبعين من خيار أصحابه. كانوا يحتطبون بالنهار ليطعموا الفقراء، ويتدارسون القرآن ويصلون بالليل.'],
+['مأساة بئر معونة','حمل حرام بن ملحان كتاب النبي ﷺ فطُعن من خلفه. فقال: الله أكبر، فزت ورب الكعبة. ثم أحاطت قبائل بالصحابة، فقُتلوا إلا قليلا.','جُرح كعب بن زيد وعاش حتى قُتل يوم الخندق.'],
+['دعاء ثلاثين صباحا','جاء خبر المأساتين في وقت متقارب، فحزن النبي ﷺ حزنا شديدا. ودعا على القبائل الغادرة ثلاثين صباحا في صلاة الفجر.','رواه البخاري.']
+]},
+{j:'بنو النضير وما بعدهم',L:[
+['دية رجلين','نجا عمرو بن أمية من بئر معونة. وفي الطريق قتل رجلين ولم يعلم أن معهما عهدا من النبي ﷺ. فقال النبي ﷺ إنه سيدفع ديتهما.','الدية مال يُدفع لأهل القتيل.'],
+['مؤامرة من فوق الجدار','ذهب النبي ﷺ إلى بني النضير يستعينهم في الدية كما في العهد، وجلس إلى جنب جدار. فتآمروا سرا على أن يلقوا عليه رحى من فوقه. فأخبره جبريل فقام مسرعا.'],
+['وعد المنافقين','بسبب الغدر أُمهل بنو النضير عشرة أيام للخروج، فأخذوا يتجهزون. لكن عبد الله بن أبي أمرهم بالثبات، ووعدهم بألفي رجل ينصرونهم.'],
+['حصار ست ليال','حاصر المسلمون حصونهم ست ليال. وقُطع بعض النخل الذي كان عونا لهم وأُحرق. ولم يأت النصر الموعود، فخافوا واستسلموا.','وقيل: خمس عشرة ليلة.'],
+['ست مئة بعير','أُذن لهم أن يخرجوا بأهلهم وما حملت الإبل إلا السلاح. فخربوا بيوتهم ليحملوا أبوابها. وخرجوا على ست مئة بعير، أكثرهم إلى خيبر وبعضهم إلى الشام.'],
+['نزول سورة الحشر','قُسمت أرض بني النضير بين المهاجرين ورجلين فقيرين من الأنصار. ونزلت في ذلك سورة الحشر. وكان ابن عباس يسميها سورة النضير.'],
+['بدر الثانية','بعد أحد واعد أبو سفيان المسلمين ببدر في العام التالي. فخرج النبي ﷺ في ألف وخمس مئة وأقام بها ثمانية أيام. وخرج أبو سفيان في ألفين، ثم خاف ورجع من الطريق.'],
+['دومة الجندل','جاء الخبر بأن قوما يقطعون الطريق عند دومة الجندل قرب الشام ويريدون مهاجمة المدينة. فخرج النبي ﷺ في ألف، يسيرون ليلا ويكمنون نهارا. ففر العدو وأمن الطريق.']
+]},
+{j:'غزوة الخندق',L:[
+['عشرة آلاف يجتمعون','حرض عشرون من زعماء بني النضير في خيبر قريشا وغطفان وقبائل أخرى على غزو المدينة معا. فاجتمع عشرة آلاف، ربما يزيدون على جميع من في المدينة.'],
+['رأي سلمان الفارسي','شاور النبي ﷺ أصحابه. فقال سلمان إنهم كانوا في أرض فارس إذا حوصروا حفروا خندقا. ولم تكن العرب تعرف ذلك. فقُبل رأيه، وحُفر الخندق شمال المدينة.','','الإسلام لا يمتنع عن الاستفادة من تجارب الأمم الأخرى النافعة ما لم تعارض شريعته.'],
+['النبي ﷺ ينقل التراب','حفر كل عشرة رجال أربعين ذراعا في غداة باردة وهم جياع. وكان النبي ﷺ ينقل معهم التراب حتى غطاه الغبار، ويرتجز: اللهم لولا أنت ما اهتدينا.','رواه البخاري.'],
+['الحجر على البطن','شكا الصحابة الجوع وكشفوا عن بطونهم وقد ربط كل منهم حجرا. فكشف النبي ﷺ عن بطنه فإذا عليه حجران.','رواه الترمذي.'],
+['طعام جابر يكفي ألفا','ذبح جابر بهيمة وطُحن صاع من شعير، ثم دعا النبي ﷺ في نفر من أصحابه. فجاء بأهل الخندق وهم ألف. فأكلوا وشبعوا، وبقي اللحم والعجين كما هما.','رواه البخاري. والصاع نحو أربع حفنات بالكفين.'],
+['الصخرة التي لم تنكسر','عرضت صخرة شديدة لم تعمل فيها المعاول. فنزل النبي ﷺ وعلى بطنه حجر، إذ لم يذوقوا طعاما ثلاثة أيام. فسمى الله وضربها ثلاث ضربات فتفتتت.'],
+['بشارة','كان مع كل ضربة يكبر ويبشر بمفاتيح الشام وفارس واليمن. وأخبر أنه يرى قصورها وأبوابها من مكانه.','رواه النسائي وأحمد.'],
+['وصول الأحزاب','جاءت الأحزاب من جهتين، فخاف المنافقون. أما المؤمنون فقالوا إن هذا ما وعدهم الله ورسوله، وازدادوا إيمانا.'],
+['الخندق يمنعهم','رابط ثلاثة آلاف من المسلمين وجبل سلع خلفهم. وفوجئ العدو بالخندق، فلم يستطع إلا الحصار والدوران بحثا عن ثغرة، والمسلمون يردونهم بالنبل.','الصورة تبين الجهات فقط لا المسافات الحقيقية.'],
+['عبور الخندق بالخيل','وجد فرسان من قريش مكانا ضيقا فاقتحموه. ودعا بطلهم عمرو بن عبد ود إلى المبارزة، فخرج إليه علي بن أبي طالب وغلبه. وهرب الباقون عائدين.'],
+['صلاة العصر الفائتة','دام القتال أياما. وفي أحدها لم يتمكن النبي ﷺ وأصحابه من صلاة العصر حتى غربت الشمس، فحزن لذلك. ثم توضؤوا وصلوا العصر ثم المغرب.','رواه البخاري ومسلم.'],
+['باب كعب بن أسد','حرض حيي زعيم بني النضير بني قريظة على نقض العهد. فأبى زعيمهم كعب أولا وقال: لم أر من محمد إلا صدقا ووفاء. فما زال به حتى وافق.'],
+['أشد اللحظات','صار الخطر يأتي من الخلف أيضا، قريبا من النساء والأطفال. واستأذن المنافقون في الرجوع إلى بيوتهم. وكان ذلك ابتلاء شديدا للمؤمنين.'],
+['جواب السعدين','فكر النبي ﷺ أن يعطي غطفان ثلث ثمار المدينة ليفرق العدو. فسأله السعدان سيدا الأنصار: أهو أمر من الله؟ فلم يكن كذلك، فاختارا الثبات، ووافقهما.'],
+['خطة نعيم','أسلم نعيم بن مسعود الغطفاني سرا، فطلب منه النبي ﷺ أن يخذل العدو. فذهب إلى بني قريظة وقريش وغطفان واحدا بعد آخر، حتى فقدوا الثقة فيما بينهم.','','الخدعة في الحرب جائزة إذا قللت سفك الدماء، أما الغدر والخيانة فلا.'],
+['ريح في ليلة باردة','دعا النبي ﷺ الله أن يهزم الأحزاب. فأرسل الله ريحا شديدة قلعت خيامهم وقلبت قدورهم، وملائكة ألقت الرعب في قلوبهم.','الدعاء رواه البخاري.'],
+['صباح هادئ','في تلك الليلة أُرسل حذيفة بن اليمان ليأتي بخبر القوم، فعاد يخبر أنهم يتهيؤون للرحيل. وفي الصباح كان المكان خاليا. وانتهى حصار دام نحو شهر.'],
+['«نحن نسير إليهم»','كانت الخسائر قليلة لكن النتيجة حاسمة. وقال النبي ﷺ: «الآن نغزوهم ولا يغزوننا، نحن نسير إليهم».','رواه البخاري.']
+]},
+{j:'بنو قريظة',L:[
+['لا تضعوا السلاح بعد','في يوم الرجوع من الخندق جاء جبريل عند الظهر، وأخبر أن الملائكة لم تضع أسلحتها. وأُمر النبي ﷺ بالخروج إلى بني قريظة الذين غدروا.'],
+['صلاة العصر على وجهين','أمر النبي ﷺ ألا يصلوا العصر إلا في بني قريظة، فأدركتهم الصلاة في الطريق. فصلى بعضهم فيه لأن المراد الإسراع، وأخرها بعضهم حتى وصلوا. ولم يعنف أحدا منهم.'],
+['حصار خمس وعشرين ليلة','حاصر ثلاثة آلاف الحصون. ودعا كعب بن أسد قومه إلى الإسلام، وقال إنه تبين لهم أنه نبي مرسل. فأبوا، ورفضوا بقية ما عرض. واشتد الرعب في قلوبهم.','مدة الحصار مذكورة في ص ٢٨٧.'],
+['أبو لبابة وسارية المسجد','أشار أبو لبابة بيده إلى عقوبتهم، ثم علم أنه خان الأمانة، فربط نفسه بسارية المسجد. وبعد ست ليال نزلت توبته. فأطلقه النبي ﷺ بنفسه قبل صلاة الصبح.','خاتمة قصته في ص ٢٨٧.'],
+['سعد بن معاذ حكما','استسلم بنو قريظة، وطلب الأوس حلفاؤهم الإحسان إليهم. فسألهم النبي ﷺ: ألا ترضون أن يحكم فيهم رجل منكم؟ فرضوا، واختير سعد بن معاذ.'],
+['حكم سعد','كانوا قد غدروا والمدينة محاصرة، وجمعوا آلاف القطع من السلاح. فحكم سعد بقتل الرجال وسبي الذرية وقسمة الأموال. وقال النبي ﷺ إن ذلك موافق لحكم الله.','سلم من أسلم منهم قبل النزول، وكذلك عمرو الذي أبى الغدر (ص ٢٨٦).'],
+['وفاة سعد بن معاذ','أصيب سعد بسهم في الخندق، وجُعلت له خيمة في المسجد. ولما انتهى الأمر انفجر جرحه فمات. وقال النبي ﷺ إن عرش الرحمن اهتز لموت سعد.','رواه البخاري ومسلم.']
+]}
+);
+TR.en.push(
+{j:'Envoys Betrayed',L:[
+['Danger from every side','After Uhud many groups began to dare to challenge the Muslims. Madinah was threatened from within and from without. The Prophet ﷺ dealt with it wisely until the Muslims regained their standing.'],
+['Abu Salamah’s force','Banu Asad prepared to attack Madinah. The Prophet ﷺ sent Abu Salamah with 150 men, and they arrived first. The enemy scattered without a battle. After his return, Abu Salamah’s wound from Uhud opened again and he died.'],
+['They asked for teachers','In Safar of the year 4 AH, men from ‘Adal and al-Qarah asked for teachers of the religion. The Prophet ﷺ sent ten Companions led by ‘Asim ibn Thabit to teach them Islam and the Qur’an.','The number and the leader are from al-Bukhari. Ibn Ishaq mentions six men.'],
+['Surrounded at ar-Raji‘','At ar-Raji‘ they were betrayed. Nearly a hundred archers surrounded them. ‘Asim refused to surrender, and seven were killed. Three came down because they were promised safety, but were tied up at once. One resisted and was killed. Khubayb and Zayd were sold in Makkah.'],
+['Khubayb’s two rak‘ahs','Before he was killed at at-Tan‘im, Khubayb asked for time to pray two rak‘ahs. He said, “If you would not think I was afraid, I would have prayed more.” He was the first to begin the practice of praying two rak‘ahs before being put to death.','Narrated by al-Bukhari.'],
+['“By Allah, I would not accept it”','Abu Sufyan asked, “Would you like Muhammad to be in your place and you with your family?” Khubayb answered, “By Allah, I would not accept that even a thorn should prick him while I sit with my family.”'],
+['Guarded by a swarm','‘Asim had made a promise to Allah that no idolater would touch him. When Quraysh sent men to take a part of his body, Allah sent a swarm like a cloud. They could not come near.','The insects were hornets, a kind of large wasp.'],
+['Seventy people of the Qur’an','Abu Bara’ asked for teachers for the people of Najd and guaranteed their safety. The Prophet ﷺ sent seventy chosen Companions. By day they gathered firewood to feed the poor. By night they studied the Qur’an and prayed.'],
+['The tragedy of Bi’r Ma‘unah','Haram ibn Milhan carried the Prophet’s ﷺ letter, but he was stabbed from behind. He cried out, “Allahu akbar! I have won, by the Lord of the Ka‘bah.” Several tribes then surrounded the Companions. Almost all of them were killed.','Ka‘b ibn Zayd was wounded but survived, until he was killed at the Battle of the Trench.'],
+['Thirty mornings of prayer','News of the two tragedies came close together. The Prophet ﷺ was deeply saddened. For thirty days, in the Fajr prayer, he asked Allah to repay the tribes that had betrayed them.','Narrated by al-Bukhari.']
+]},
+{j:'Banu an-Nadir and After',L:[
+['Blood money for two men','‘Amr ibn Umayyah survived Bi’r Ma‘unah. On the way he killed two men, not knowing that they had a promise of safety from the Prophet ﷺ. The Prophet ﷺ said that he would pay the blood money for both.','Blood money (diyah) is compensation for the family of a person who was killed.'],
+['A plan from the top of the wall','The Prophet ﷺ came to Banu an-Nadir to ask for help with the blood money, as their pact required. He sat near a wall. Secretly they planned to drop a millstone from above. Jibril told him, and he left at once.'],
+['The promise of the hypocrites','Because of their betrayal, Banu an-Nadir were given ten days to leave. They were already preparing. But ‘Abdullah ibn Ubayy told them to stay and promised the help of two thousand men.'],
+['A siege of six nights','The Muslims besieged their forts for six nights. Some of the palm trees that protected the forts were cut down and burned. The promised help never came. Banu an-Nadir were afraid and surrendered.','Another report says fifteen nights.'],
+['Six hundred camels','They were allowed to leave with their families and take whatever camels could carry, except weapons. They took their own houses apart to carry the doors. Six hundred camels set out, most to Khaybar and some to Syria.'],
+['Surat al-Hashr is revealed','The land of Banu an-Nadir was given to the Muhajirun and to two poor men of the Ansar. Surat al-Hashr was revealed about this event. Ibn ‘Abbas called it Surat an-Nadir.'],
+['The second Badr','After Uhud, Abu Sufyan had challenged them to meet at Badr the next year. The Prophet ﷺ came with 1,500 men and waited eight days. Abu Sufyan set out with two thousand men, but he was afraid and turned back on the way.'],
+['Dumat al-Jandal','News came that robbers at Dumat al-Jandal, near Syria, were going to attack Madinah. The Prophet ﷺ set out with a thousand men. They travelled by night and hid by day. The enemy fled, and the road became safe.']
+]},
+{j:'The Battle of the Trench',L:[
+['Ten thousand men unite','Twenty leaders of Banu an-Nadir in Khaybar urged Quraysh, Ghatafan and other tribes to attack Madinah together. Ten thousand men gathered, perhaps more than all the people of Madinah.'],
+['Salman al-Farisi’s idea','The Prophet ﷺ consulted his Companions. Salman al-Farisi said, “In Persia, when we were besieged, we dug a trench.” The Arabs did not know this method. His idea was accepted, and a trench was dug on the north side of Madinah.','','Islam is ready to learn from the good experience of other nations, as long as it is useful and does not go against its law.'],
+['The Prophet ﷺ carries earth too','Every ten men dug forty cubits. The morning was cold and they were hungry. The Prophet ﷺ helped carry the earth until dust covered his body, reciting lines of verse, “O Allah, without You we would not have been guided.”','Narrated by al-Bukhari.'],
+['Stones on the stomach','The Companions complained of hunger and showed that each had tied a stone to his stomach. The Prophet ﷺ showed his own stomach, and there were two stones tied to it.','Narrated by at-Tirmidhi.'],
+['Jabir’s food feeds a thousand','Jabir cooked one farm animal and a sa‘ of barley, then invited the Prophet ﷺ with a few people. The Prophet ﷺ came with a thousand men. All of them ate their fill, but the meat and the dough remained as they were.','Narrated by al-Bukhari. One sa‘ is about four scoops with two hands together.'],
+['The rock that would not break','A hard rock could not be broken with picks. The Prophet ﷺ went down, with a stone tied to his stomach because they had not eaten for three days. He said bismillah and struck three times, and the rock broke apart.'],
+['Good news','At each blow he said “Allahu akbar” and gave good news: the keys of Syria, Persia and Yemen would be given. He said that he could see their palaces and gates from that place.','Narrated by an-Nasa’i and Ahmad.'],
+['The enemy arrives','The allied armies came from two directions. The hypocrites were terrified. But the believers said, “This is what Allah and His Messenger promised us,” and their faith increased.'],
+['Stopped by the trench','Three thousand Muslims stood guard with Mount Sal‘ behind them. The enemy was surprised to see the trench. They could only lay siege and go around looking for a gap, while the Muslims’ arrows held them back.','This picture only shows directions, not real size.'],
+['Leaping over the trench','Some horsemen of Quraysh found a narrow place and leaped over. ‘Amr ibn ‘Abd Wudd, their champion, called for a duel. ‘Ali ibn Abi Talib came forward and defeated him. The others fled back across.'],
+['The ‘Asr prayer that was missed','The attacks went on for days. One day the Prophet ﷺ and the Companions could not pray ‘Asr until the sun had set. He was very sad. They then made wudu’ and prayed ‘Asr, and after it Maghrib.','Narrated by al-Bukhari and Muslim.'],
+['The door of Ka‘b ibn Asad','Huyayy, the leader of Banu an-Nadir, urged Banu Qurayzah to break their pact. At first their leader Ka‘b refused, “I have seen only truthfulness and loyalty from Muhammad.” But he was pressed until he finally agreed.'],
+['The hardest moment','Now there was a threat from behind as well, close to the women and children. The hypocrites asked permission to go home. This was a very heavy test for the believers.'],
+['The answer of the two Sa‘ds','To divide the enemy, the Prophet ﷺ thought of giving Ghatafan a third of Madinah’s dates. The two Sa‘ds, leaders of the Ansar, asked whether it was a command from Allah. It was not. They chose to hold firm, and the Prophet ﷺ agreed.'],
+['Nu‘aym’s plan','Nu‘aym ibn Mas‘ud of Ghatafan had secretly accepted Islam. The Prophet ﷺ asked him to divide the enemy. He went to Banu Qurayzah, Quraysh and Ghatafan one by one, until they no longer trusted each other.','','Strategy in war is allowed when it can reduce bloodshed. What is not allowed is treachery.'],
+['Wind on a cold night','The Prophet ﷺ prayed that Allah would defeat the allied armies. Allah sent a strong wind that knocked down their tents and overturned their pots, and angels who put fear into their hearts.','This prayer is narrated by al-Bukhari.'],
+['A quiet morning','That night Hudhayfah ibn al-Yaman was sent to see how the enemy was. He came back with the news that they were getting ready to leave. In the morning the place was empty. The siege of about a month was over.'],
+['“Now we will go to them”','There were few casualties, but the result was decisive. The Prophet ﷺ said, “Now we will attack them, and they will not attack us. We are the ones who will go to them.”','Narrated by al-Bukhari.']
+]},
+{j:'Banu Qurayzah',L:[
+['Do not put down your weapons yet','On the same day that he returned from the Trench, Jibril came at noon. He said that the angels had not yet put down their weapons. The Prophet ﷺ was told to go to Banu Qurayzah, who had betrayed them.'],
+['Two ways of praying ‘Asr','The Prophet ﷺ told them to pray ‘Asr at the place of Banu Qurayzah. The time came while they were on the road. Some prayed on the way, because he meant that they should hurry. Others waited until they arrived. He did not blame either group.'],
+['A siege of twenty-five nights','Three thousand men besieged the forts. Ka‘b ibn Asad urged his people to accept Islam, “It is clear to you that he is a prophet who was sent.” They refused, and refused his other suggestions too. Their hearts grew more afraid.','The length of the siege is given on p. 287.'],
+['Abu Lubabah at the pillar','Abu Lubabah revealed their punishment with a sign of his hand. He realised that he had betrayed a trust and tied himself to a pillar of the mosque. Six nights later his repentance was accepted. The Prophet ﷺ himself untied him before the Fajr prayer.','The end of his story is on p. 287.'],
+['Sa‘d ibn Mu‘adh is made judge','Banu Qurayzah surrendered. The tribe of Aws, their old allies, asked for leniency. The Prophet ﷺ asked, “Would you accept that one of your own men decides?” They agreed, and Sa‘d ibn Mu‘adh was chosen.'],
+['Sa‘d’s verdict','They had committed treachery while Madinah was under siege, and had stored thousands of weapons. Sa‘d ruled that the men be put to death, their families taken captive and their property divided. The Prophet ﷺ said that this agreed with the judgement of Allah.','Those who accepted Islam before the surrender were safe, and so was ‘Amr, who had refused to join the betrayal (p. 286).'],
+['The death of Sa‘d ibn Mu‘adh','Sa‘d had been wounded by an arrow at the Trench and was cared for in a tent in the mosque. When the matter was over, his wound opened again and he died. The Prophet ﷺ said that the Throne of Allah shook at the death of Sa‘d.','Narrated by al-Bukhari and Muslim.']
+]}
+);
 
 </script><script>
 // Mesin: kamera, suara, ayat, daftar bab
@@ -2405,7 +2661,7 @@ id:{lanjut:'Lanjut',babLanjut:'Bab berikutnya',awal:'Kembali ke bab pertama',daf
 en:{lanjut:'Next',babLanjut:'Next chapter',awal:'Back to the first chapter',daftar:'Chapters',putar:'Play automatically',jeda:'Pause',suara:'Ambient sound',mundur:'Back',ulang:'Replay the camera move',tutup:'Close',kembali:'Back to ENABAH',dengar:'Listen to the verse',pelajaran:'Lesson',layar:n=>n+' screens',hlm:'p. ',kitab:'Ar-Raheeq al-Makhtum (Arabic edition)',sib:'as-Siba‘i, as-Sirah an-Nabawiyyah: Durus wa ‘Ibar',cat:'The Prophet ﷺ and his Companions are not depicted.',judul:'The Prophet’s life from Ar-Raheeq'},
 ar:{lanjut:'التالي',babLanjut:'الباب التالي',awal:'العودة إلى الباب الأول',daftar:'الأبواب',putar:'تشغيل تلقائي',jeda:'إيقاف مؤقت',suara:'أصوات المكان',mundur:'السابق',ulang:'إعادة حركة الكاميرا',tutup:'إغلاق',kembali:'العودة إلى ENABAH',dengar:'استمع إلى الآية',pelajaran:'عبرة',layar:n=>'عدد الشاشات: '+n,hlm:'ص ',kitab:'الرحيق المختوم',sib:'السباعي، السيرة النبوية: دروس وعبر',cat:'لا يُصوَّر النبي ﷺ ولا أصحابه.',judul:'السيرة النبوية من الرحيق المختوم'}}[BH];
 document.documentElement.lang=BH;document.documentElement.dir=BH==='ar'?'rtl':'ltr';document.title=U.judul;
-const NL={Quraisy:['Quraysh','قريش'],'Gunung Uhud':['Mount Uhud','جبل أحد'],'Kaum muslimin':['Muslims','المسلمون'],'Bukit pemanah':['Archers’ hill','جبل الرماة'],Madinah:['Madinah','المدينة'],Badar:['Badr','بدر'],'Baitul Maqdis':['Jerusalem','بيت المقدس'],Tsaur:['Thawr','ثور'],Quba:['Quba','قباء'],Thaif:['Ta’if','الطائف'],Makkah:['Makkah','مكة'],Yatsrib:['Yathrib','يثرب'],Abwa:['Al-Abwa','الأبواء'],Bushra:['Busra','بصرى'],'Sana‘a':['Sanaa','صنعاء'],'Syu‘aibah':['Shu‘aybah','الشعيبة'],Habasyah:['Abyssinia','الحبشة']};
+const NL={Khaibar:['Khaybar','خيبر'],Ghathafan:['Ghatafan','غطفان'],'Dumatul Jandal':['Dumat al-Jandal','دومة الجندل'],Syam:['Syria','الشام'],Madain:['Al-Mada’in','المدائن'],Parit:['Trench','الخندق'],'Gunung Sal‘':['Mount Sal‘','جبل سلع'],'Bani Quraizhah':['Banu Qurayzah','بنو قريظة'],Quraisy:['Quraysh','قريش'],'Gunung Uhud':['Mount Uhud','جبل أحد'],'Kaum muslimin':['Muslims','المسلمون'],'Bukit pemanah':['Archers’ hill','جبل الرماة'],Madinah:['Madinah','المدينة'],Badar:['Badr','بدر'],'Baitul Maqdis':['Jerusalem','بيت المقدس'],Tsaur:['Thawr','ثور'],Quba:['Quba','قباء'],Thaif:['Ta’if','الطائف'],Makkah:['Makkah','مكة'],Yatsrib:['Yathrib','يثرب'],Abwa:['Al-Abwa','الأبواء'],Bushra:['Busra','بصرى'],'Sana‘a':['Sanaa','صنعاء'],'Syu‘aibah':['Shu‘aybah','الشعيبة'],Habasyah:['Abyssinia','الحبشة']};
 const SIB=n=>n<=51?n-13:n-14;
 // terjemahan: TR.en[bab][layar]=[judul,teks,catatan,pelajaran]; judul bab di TRJ
 if(bi)BAB.forEach((b,x)=>{const t=(TR[BH]||{})[x];if(!t)return;b.j=t.j;b.L.forEach((s,y)=>{const q=t.L[y];if(!q)return;s.j=q[0];s.t=q[1];s.n=s.n?q[2]:'';if(s.p)s.p=[q[3],s.p[1]]})});
