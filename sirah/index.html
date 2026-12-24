@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-versi="18d0f0a8c3"><head><meta charset="utf-8"><title>Sirah Nabi dari Ar-Rahiq</title>
+<html lang="id" data-versi="e3a2465bb6"><head><meta charset="utf-8"><title>Sirah Nabi dari Ar-Rahiq</title>
 <meta name="claude:search" content="Sirah Nabi Muhammad bergambar gerak, dibagi per bab. Layar demi layar, kamera mendekat dan menjauh mengikuti cerita, dengan suara suasana, ayat, dan nomor halaman kitab.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Inter:wght@400;500;600;700&display=swap">
@@ -23,7 +23,7 @@ h1{font-size:25px;line-height:1.2;margin:0 0 8px;font-weight:700;letter-spacing:
 .ay{background:var(--p2);border-radius:14px;padding:10px 14px 12px;margin:4px 0 10px;display:grid;grid-template-columns:1fr 44px;gap:4px 12px;align-items:center}
 .ay b{font:400 25px/2 "Amiri Quran",serif;direction:rtl;text-align:right;grid-column:1/-1}
 .ay span{font-size:14px;line-height:1.5;color:var(--t2)}
-.ay button{width:44px;height:44px;border-radius:50%;border:0;background:var(--a);color:var(--p);display:grid;place-items:center;cursor:pointer}.ay svg{width:20px;height:20px;fill:currentColor}
+.ay button{width:44px;height:44px;border-radius:50%;border:0;background:var(--a);color:var(--p);display:grid;place-items:center;cursor:pointer}.ay svg{width:20px;height:20px;fill:currentColor;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .ct{font-size:14px;line-height:1.5;color:var(--a)}
 .plj{border-top:1px solid var(--g);margin-top:8px;padding-top:12px}.plj b{color:var(--a);font-size:14px;font-weight:700}#tx .plj p{margin:2px 0 4px}.plj a{font-size:13px;color:var(--t2);display:inline-block;padding:6px 0;text-underline-offset:3px}
 [dir=rtl] #md svg{transform:scaleX(-1)}[lang=ar] body,[lang=ar] button{font-family:Inter,"IBM Plex Sans Arabic","Segoe UI","Geeza Pro",system-ui,sans-serif}[lang=ar] h1{line-height:1.45;letter-spacing:0}[lang=ar] #tx p{line-height:1.85}
@@ -1205,6 +1205,9 @@ const ro=new ResizeObserver(()=>bidik(kam));ro.observe(pg);
 $('sr').innerHTML=ik('off');setOto(false);
 [['db','daftar'],['sr','suara'],['md','mundur'],['ul','ulang'],['dt','tutup']].forEach(([a,b])=>$(a).setAttribute('aria-label',U[b]));$('dj').textContent=U.daftar;
 {const w={p:'--p',q:'--p2',t:'--t',u:'--t2',a:'--a'};for(const n in w){const v=PR.get('c'+n);if(v&&/^(#[0-9a-f]{3,8}|rgba?\([\d.,\s%]+\))$/i.test(v))document.documentElement.style.setProperty(w[n],v)}
+// warna tema yang kurang kontras digeser ke warna teks sampai minimal 4,6
+{const R=document.documentElement,cs=getComputedStyle(R),an=v=>{v=v.trim();if(v[0]==='#'){if(v.length<6)v='#'+[...v.slice(1)].map(c=>c+c).join('');return[1,3,5].map(i=>parseInt(v.slice(i,i+2),16))}return v.match(/[\d.]+/g).slice(0,3).map(Number)},lu=c=>c.map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0),ks=(a,b)=>{a=lu(a);b=lu(b);return(Math.max(a,b)+.05)/(Math.min(a,b)+.05)},am=n=>an(cs.getPropertyValue(n)),P1=am('--p'),P2=am('--p2'),T1=am('--t');
+for(const n of['--t2','--a']){let c=am(n);const c0=c;for(let m=0;m<=1.001&&Math.min(ks(c,P1),ks(c,P2))<4.6;m+=.05)c=c0.map((v,i)=>Math.round(v+(T1[i]-v)*m));R.style.setProperty(n,`rgb(${c.join()})`)}window.KONTRAS=()=>[ks(am('--t'),P1),ks(am('--t'),P2),ks(am('--t2'),P1),ks(am('--t2'),P2),ks(am('--a'),P1)].map(v=>+v.toFixed(1))}
 if(PR.get('m')==='terang'){document.documentElement.style.colorScheme='light';document.documentElement.style.setProperty('--g','#0000002b')}
 if(PR.get('app')){const t=$('tt');t.hidden=false;t.setAttribute('aria-label',U.kembali);t.onclick=()=>{window.RAHIQ_STOP&&RAHIQ_STOP();parent.postMessage({rahiq:'tutup'},'*')};addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dg').open)t.click()})}}
 $('dg').querySelector('p').textContent=U.cat;
